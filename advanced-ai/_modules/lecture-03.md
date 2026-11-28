@@ -2,6 +2,5 @@
 title: Lecture 03
 ---
 
-- Survey start
-- BD search
+- Survey on AI research from BD
 - GAN

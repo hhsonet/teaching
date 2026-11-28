@@ -26,7 +26,7 @@
   var L = [
     ['First class', [['Level survey', 'admin'], ['Course overview', 'admin'], ['Project & survey overview', 'admin']]],
     ['GAN', [['Project selection', 'project']]],
-    ['GAN', [['Survey start', 'survey'], ['BD search', 'survey']]],
+    ['GAN', [['Survey on AI research from BD', 'survey']]],
     ['Attention', [['Due · GAN review', 'due']]],
     ['Transformer', [['GAN review', 'review'], ['Define problem statement', 'project']]],
     ['Review', [['Due · Transformer', 'due'], ['Finalize problem statement', 'project'], ['Class log review', 'log']]],
@@ -59,7 +59,7 @@
   var SURVEY_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdmGdJ_abwAW4lD142tdgEu7rGFBT3WT0U_kNnd8hG4NE6iiw/viewform?usp=sharing&ouid=105444061250487076997';
   var TL = { topic: 'Lecture', due: 'Due', review: 'Review', project: 'Project', survey: 'BD survey', exam: 'Exam', log: 'Class log', admin: 'Overview', code: 'Code', reading: 'Reading' };
   // Optional full "In this lecture" list for a lecture, in teaching order. Replaces the generated list.
-  // Each item: [title, description, type (a TL key), link or '', extra links [[label, url], ...]]
+  // Each item: [title, description, type (a TL key), link or '', extra links [[label, url], ...], topic list [...]]
   // A link of 'notebook:<topic>' points to that topic's first released notebook.
   var LECTURE_PLAN = {
     2: [
@@ -71,12 +71,22 @@
         ['Attention Is All You Need (Vaswani et al., 2017)', 'https://arxiv.org/abs/1706.03762'],
         ['Generative Adversarial Nets (Goodfellow et al., 2014)', 'https://arxiv.org/abs/1406.2661']
       ]]
+    ],
+    3: [
+      ['GAN', 'Book: Understanding Deep Learning, chapter 15.', 'topic', '', [], [
+        '15.1 Discrimination as a signal',
+        '15.2 Improving stability',
+        '15.3 Progressive growing, minibatch discrimination, and truncation',
+        '15.4 Conditional generation',
+        '15.5 Image translation',
+        '15.6 StyleGAN'
+      ]],
+      ['Survey on AI research from BD', 'Find the researchers in Bangladesh doing the best AI work, what they work on and where they publish.', 'survey', '']
     ]
   };
   var DESC = {
     'Project selection': 'Pick a project area grounded in class topics. Ideas beyond the syllabus are welcome.',
-    'Survey start': 'Begin collecting recent, impactful papers in your field.',
-    'BD search': 'Find the BD researchers doing the best work in this field, and where they publish.',
+    'Survey on AI research from BD': 'Find the researchers in Bangladesh doing the best AI work, what they work on and where they publish.',
     'Due · GAN review': 'Submit your GAN review.',
     'Define problem statement': 'What is the problem, and how will it be solved? Worth 10 project marks.',
     'Finalize problem statement': 'Lock the problem statement before the midterm.',
@@ -92,6 +102,8 @@
   var MILESTONES = [[2, 'Project selection', 'Pick a project area grounded in class topics.'], [5, 'Define problem statement', 'What is the problem, and how will it be solved?'], [6, 'Finalize problem statement', 'Lock the problem statement before the midterm.'], [9, 'Progress review', 'Implementation check-in.'], [12, 'Final submission', 'Submit the project · 25 marks total.']];
   // Per-lecture materials. Paste links here: slides (PDF / Google Slides), notes, and papers [title, url].
   // Per-lecture files. book: [title, url, subtitle]; papers: [[title, url, subtitle], ...]
+  // topicCode: false hides the topic's notebooks on that lecture (the Code card then says it will be available).
+  // codeLinks: [[title, url, subtitle], ...] plain links to example code, such as a Drive folder of notebooks.
   var MATERIALS = {
     1: { slides: '', notes: '', papers: [] },
     2: {
@@ -100,6 +112,14 @@
       papers: [
         ['Transformer base paper', 'https://arxiv.org/abs/1706.03762', 'Attention Is All You Need · Vaswani et al., 2017'],
         ['GAN base paper', 'https://arxiv.org/abs/1406.2661', 'Generative Adversarial Nets · Goodfellow et al., 2014']
+      ]
+    },
+    3: {
+      slides: '', notes: '', topicCode: false,
+      book: ['Understanding Deep Learning', 'https://udlbook.github.io/udlbook/', 'Chapter 15 · sections 15.1 to 15.6'],
+      codeLinks: [
+        ['GAN notebooks', 'https://drive.google.com/drive/folders/1F_SlUbzOmY5z9AU47mzOjuzTiMYHqq8E', 'Chapter 15 examples · Google Drive'],
+        ['Attention & Transformers notebooks', 'https://drive.google.com/drive/folders/1Ow-yteuR-cTRpIUnlfBtZip5LmmSw6VE', 'Chapter 12 examples · Google Drive']
       ]
     }
   };
@@ -145,7 +165,7 @@
   function codeChips(c) { return '<span class="row g6" style="min-width:0;max-width:100%">' + chip(nbUrl(c), c[3] ? esc(c[0]) : LOCK + 'Private', c[0]) + (c[2] ? chip(solUrl(c), (c[4] ? '' : LOCK) + 'Solution', 'Solution · ' + c[0], 'sol') : '') + '</span>'; }
   function codeFor(n) {
     var u = UNIT_OF[L[n - 1][0]], m = MATERIALS[n] || {};
-    return (u !== undefined ? TOPIC_CODE[TOPICS[u][0]] || [] : []).concat(m.code || []);
+    return (u !== undefined && m.topicCode !== false ? TOPIC_CODE[TOPICS[u][0]] || [] : []).concat(m.code || []);
   }
   // Paper survey list. status: 'available' | 'taken'
   var SURVEY_PAPERS = [
@@ -379,7 +399,13 @@
     var href = p[3] || '', nb;
     if (/^page:/.test(href)) href = link(href.slice(5).split('#')[0]) + (href.indexOf('#') > -1 ? '#' + href.split('#')[1] : '');
     else if (/^notebook:/.test(href)) { nb = (TOPIC_CODE[href.slice(9)] || []).filter(function (c) { return c[3]; })[0]; href = nb ? nbUrl(nb) : ''; }
-    return { t: p[0], desc: p[1], label: TL[p[2]], v: TV[p[2]] || 'outline', href: href, links: p[4] || [] };
+    return { t: p[0], desc: p[1], label: TL[p[2]], v: TV[p[2]] || 'outline', href: href, links: p[4] || [], points: p[5] || [] };
+  }
+  // Files on one row and notebooks on the next; with three cards or fewer in all, they share a row.
+  function matRows(files, code) {
+    var all = files.concat(code);
+    if (all.length <= 3) return '<div class="' + (all.length === 3 ? 'mats' : 'mats nb') + '">' + all.join('') + '</div>';
+    return (files.length ? '<div class="' + (files.length > 3 ? 'mats nb' : 'mats') + '">' + files.join('') + '</div>' : '') + '<div class="mats nb">' + code.join('') + '</div>';
   }
   function lecture() {
     var n = state.lec, h = L[n - 1][0], items = L[n - 1][1], u = UNIT_OF[h], st = status(n);
@@ -393,14 +419,14 @@
     var unit = u !== undefined ? 'Unit ' + (u + 1) + ' of 5 · ' + TOPICS[u][0] : n === 1 ? 'Level survey, course overview and how this course works' : h === 'Review' ? 'Review session' : 'Assessment';
     var m = MATERIALS[n] || {};
     var locked = function (t, sub) { return '<div class="mat locked"><span class="tag">' + LOCK + '</span><span class="stack g2" style="flex:1;min-width:0"><span class="t">' + esc(t) + '</span><span class="s">' + sub + '</span></span></div>'; };
-    var mat = function (tag, t, href, sub) { return '<a class="mat' + (href ? '' : ' off') + '" ' + (href ? 'href="' + esc(href) + '" target="_blank" rel="noopener"' : '') + '><span class="tag">' + tag + '</span><span class="stack g2" style="flex:1;min-width:0"><span class="t">' + esc(t) + '</span><span class="s">' + (href ? sub : 'Not posted yet') + '</span></span><span class="go">' + (href ? '↗' : '') + '</span></a>'; };
+    var mat = function (tag, t, href, sub) { return '<a class="mat' + (href ? '' : ' off') + '" ' + (href ? 'href="' + esc(href) + '" target="_blank" rel="noopener"' : '') + '><span class="tag">' + tag + '</span><span class="stack g2" style="flex:1;min-width:0"><span class="t">' + esc(t) + '</span><span class="s">' + (href ? sub : sub || 'Not posted yet') + '</span></span><span class="go">' + (href ? '↗' : '') + '</span></a>'; };
     var papers = (m.papers || []).map(function (p) { return mat('PDF', p[0], p[1], p[2] || 'Paper'); });
-    var code = codeFor(n), codeCards = [];
+    var code = codeFor(n), codeLinks = m.codeLinks || [], codeCards = codeLinks.map(function (c) { return mat('CODE', c[0], c[1], c[2] || 'Example code'); });
     code.forEach(function (c) {
       codeCards.push(c[3] ? mat('TODO', 'Code · TODO', nbUrl(c), c[0] + ' · Colab') : locked('Private', 'Code · TODO · locked'));
       if (c[2]) codeCards.push(c[4] ? mat('SOL', 'Code · Solution', solUrl(c), c[0] + ' · Colab') : locked('Code · Solution', 'Locked'));
     });
-    var posted = (m.slides ? 1 : 0) + (m.notes ? 1 : 0) + (m.book ? 1 : 0) + papers.length + code.filter(function (c) { return c[3]; }).length;
+    var posted = (m.slides ? 1 : 0) + (m.notes ? 1 : 0) + (m.book ? 1 : 0) + papers.length + codeLinks.length + code.filter(function (c) { return c[3]; }).length;
     // Once anything is posted, only posted files are shown; until then, empty placeholders show what to expect.
     var mats = posted
       ? (m.slides ? [mat('PPT', 'Slides', m.slides, 'Lecture ' + pad(n))] : []).concat(m.notes ? [mat('TXT', 'Class notes', m.notes, 'Lecture ' + pad(n))] : [])
@@ -408,8 +434,8 @@
       : [mat('PPT', 'Slides', '', ''), mat('TXT', 'Class notes', '', ''), mat('PDF', 'Papers', '', '')];
     return '<div class="stack g32"><div class="stack g12"><button class="reset back" data-act="go:lectures">← All lectures</button>' +
       '<div class="row g10"><span class="eyebrow">Lecture ' + pad(n) + ' of 14</span>' + badge(st[0], st[1]) + '</div><h1 class="h1">' + h + '</h1><p class="sub">' + unit + '</p></div>' +
-      '<section class="stack g12"><h2 class="h2">In this lecture</h2><div class="card hid">' + list.map(function (x) { return '<div class="item-row">' + badge(x.label, x.v) + '<div class="stack g3" style="min-width:0">' + (x.href ? '<a class="t noul" href="' + esc(x.href) + '" target="_blank" rel="noopener">' + esc(x.t) + ' ↗</a>' : '<span class="t">' + esc(x.t) + '</span>') + '<span class="d">' + esc(x.desc) + '</span>' + (x.links && x.links.length ? '<span class="row wrap g6" style="margin-top:4px">' + x.links.map(function (l) { return '<a class="pchip" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'; }).join('') + '</span>' : '') + '</div></div>'; }).join('') + '</div></section>' +
-      '<section class="stack g12"><div class="between" style="align-items:baseline"><h2 class="h2">Materials</h2><span class="muted" style="font-size:13px">' + (posted ? posted + ' posted' : 'Nothing posted yet') + '</span></div>' + (mats.length ? '<div class="' + (mats.length > 3 ? 'mats nb' : 'mats') + '">' + mats.join('') + '</div>' : '') + '<div class="mats nb">' + (codeCards.length ? codeCards.join('') : mat('CODE', 'Code', '', '')) + '</div></section>' +
+      '<section class="stack g12"><h2 class="h2">In this lecture</h2><div class="card hid">' + list.map(function (x) { return '<div class="item-row">' + badge(x.label, x.v) + '<div class="stack g3" style="min-width:0">' + (x.href ? '<a class="t noul" href="' + esc(x.href) + '" target="_blank" rel="noopener">' + esc(x.t) + ' ↗</a>' : '<span class="t">' + esc(x.t) + '</span>') + '<span class="d">' + esc(x.desc) + '</span>' + (x.points && x.points.length ? '<ul class="d" style="margin:4px 0 0;padding-left:18px">' + x.points.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '') + (x.links && x.links.length ? '<span class="row wrap g6" style="margin-top:4px">' + x.links.map(function (l) { return '<a class="pchip" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'; }).join('') + '</span>' : '') + '</div></div>'; }).join('') + '</div></section>' +
+      '<section class="stack g12"><div class="between" style="align-items:baseline"><h2 class="h2">Materials</h2><span class="muted" style="font-size:13px">' + (posted ? posted + ' posted' : 'Nothing posted yet') + '</span></div>' + matRows(mats, codeCards.length ? codeCards : [mat('CODE', 'Code', '', m.topicCode === false ? 'Will be available soon' : '')]) + '</section>' +
       '<section class="stack g12"><h2 class="h2">Prepare</h2><ul class="bullets">' + prep.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></section>' +
       '<div class="pn"><button class="reset" style="opacity:' + (n > 1 ? 1 : .35) + '" data-act="lec:' + clamp(n - 1) + '"><span class="l1">← Previous</span><span class="l2">' + (n > 1 ? pad(n - 1) + ' · ' + L[n - 2][0] : 'Start') + '</span></button>' +
       '<button class="reset r" style="opacity:' + (n < 14 ? 1 : .35) + '" data-act="lec:' + clamp(n + 1) + '"><span class="l1">Next →</span><span class="l2">' + (n < 14 ? pad(n + 1) + ' · ' + L[n][0] : 'End') + '</span></button></div></div>';
@@ -419,13 +445,13 @@
     var posted = 0, seen = [];
     var rows = L.map(function (l, i) {
       var n = i + 1, m = MATERIALS[n] || {}, papers = m.papers || [], code = codeFor(n);
-      posted += (m.slides ? 1 : 0) + (m.notes ? 1 : 0) + (m.book ? 1 : 0) + papers.length;
+      posted += (m.slides ? 1 : 0) + (m.notes ? 1 : 0) + (m.book ? 1 : 0) + papers.length + (m.codeLinks || []).length;
       code.forEach(function (c) { if (c[3] && seen.indexOf(c) < 0) { seen.push(c); posted++; } });
       var f = function (href, label) { return href ? '<a class="mchip" href="' + esc(href) + '">' + label + ' <span style="color:#a1a1aa">↗</span></a>' : '<span class="dash">—</span>'; };
       return '<div class="trow cols-mat" style="' + (n === CURRENT ? 'background:#fafafa' : '') + '"><span class="num">' + pad(n) + '</span><button class="reset" style="font-weight:500;justify-self:start" data-act="lec:' + n + '">' + l[0] + '</button>' +
         '<span class="row">' + f(m.slides, 'Slides') + '</span><span class="row">' + f(m.notes, 'Notes') + '</span>' +
         '<span class="row wrap g6" style="min-width:0">' + (papers.length ? papers.map(function (p) { return '<a class="pchip" href="' + esc(p[1]) + '" title="' + esc(p[0]) + '">' + esc(p[0]) + '</a>'; }).join('') : '<span class="dash">—</span>') + '</span>' +
-        '<span class="row wrap g6" style="min-width:0">' + (code.length ? code.map(codeChips).join('') : '<span class="dash">—</span>') + '</span></div>';
+        '<span class="row wrap g6" style="min-width:0">' + (code.length || m.codeLinks ? code.map(codeChips).join('') + (m.codeLinks || []).map(function (c) { return chip(c[1], esc(c[0]), c[0]); }).join('') : '<span class="dash">—</span>') + '</span></div>';
     }).join('');
     return '<div class="stack g32"><div class="between wrap" style="align-items:flex-end;gap:16px"><div class="stack g8"><h1 class="h1">Materials</h1><p class="sub">Course files and links, plus slides, notes, papers and example code for every lecture.</p></div><span class="pill-count">' + (posted ? posted + (posted === 1 ? ' file' : ' files') + ' posted' : 'Nothing posted yet') + '</span></div>' +
       '<section class="stack g16"><h2 class="h2">Course files</h2><div class="mats wrapt">' + resCards(pick(['Understanding Deep Learning', 'Reading list', 'Publications', 'Paper survey'])) + '</div></section>' +
