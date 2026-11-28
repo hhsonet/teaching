@@ -81,7 +81,7 @@
         '15.5 Image translation',
         '15.6 StyleGAN'
       ]],
-      ['Survey on AI research from BD', 'Find the researchers in Bangladesh doing the best AI work, what they work on and where they publish. Due in lecture 7.', 'survey', 'page:bd-top50']
+      ['Survey on AI research from BD', 'Find the researchers in Bangladesh doing the best AI work, what they work on and where they publish. Due on 17 December 2026.', 'survey', 'page:bd-top50']
     ]
   };
   var DESC = {
@@ -92,7 +92,7 @@
     'Finalize problem statement': 'Lock the problem statement before the midterm.',
     'Class log review': 'Bring your class log — 2 marks per class.',
     'Midterm exam': '10 marks. Based on papers, including your project’s selected paper.',
-    'Due · BD survey': 'Survey on AI research from BD · 5 marks.',
+    'Due · BD survey': 'Survey on AI research from BD · 5 marks · due on 17 December 2026.',
     'BD survey presentation': 'Present your survey findings.',
     'Due · Diffusion (TBC)': 'Submission date to be confirmed.',
     'Project progress review': 'Implementation check-in. Implementation is worth 10 marks.',

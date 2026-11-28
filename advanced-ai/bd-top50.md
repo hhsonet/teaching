@@ -7,7 +7,7 @@ description: Survey of AI research groups in Bangladesh and Bangladeshi research
 
 # Survey: AI Research Groups in Bangladesh (5 marks)
 
-Starts in lecture 3. Due in lecture 7, and presented in lecture 8.
+Starts in lecture 3. Due on 17 December 2026.
 
 ## Part 1: AI research groups in Bangladesh
 
