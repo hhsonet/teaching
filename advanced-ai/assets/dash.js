@@ -506,6 +506,20 @@
       '<section class="card between wrap" style="padding:20px 24px;gap:16px"><div class="stack g4"><span style="font-size:15px;font-weight:600">How to read a paper</span><span class="muted" style="font-size:13px">Covered in the first class, walked through on a real paper.</span></div><button class="reset btn btn-out" data-act="lec:1">Lecture 01 →</button></section></div>';
   }
 
+  // The paper each topic builds on, shown in bold above the topic's reading list. [title, url, authors and venue]
+  var BASE_PAPERS = {
+    'GAN': [['Generative Adversarial Networks', 'https://arxiv.org/abs/1406.2661', 'Goodfellow et al., NeurIPS 2014']],
+    'Attention & Transformers': [['Attention Is All You Need', 'https://arxiv.org/abs/1706.03762', 'Vaswani et al., NeurIPS 2017']],
+    'Diffusion & distillation': [
+      ['Denoising Diffusion Probabilistic Models', 'https://arxiv.org/abs/2006.11239', 'Ho et al., NeurIPS 2020'],
+      ['Distilling the Knowledge in a Neural Network', 'https://arxiv.org/abs/1503.02531', 'Hinton et al., 2015']
+    ],
+    'Retrieval-augmented generation': [['Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks', 'https://arxiv.org/abs/2005.11401', 'Lewis et al., NeurIPS 2020']],
+    'Large language models': [
+      ['Language Models are Few-Shot Learners', 'https://arxiv.org/abs/2005.14165', 'Brown et al., NeurIPS 2020 (GPT-3)'],
+      ['Improving Language Understanding by Generative Pre-Training', 'https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf', 'Radford et al., OpenAI 2018 (GPT-1)']
+    ]
+  };
   var PAPER_FOLDERS = {
     'GAN': 'https://drive.google.com/drive/folders/1qhox9pPzXsa0MQwbBiEbLg5vLD0kQQd3?usp=sharing',
     'Attention & Transformers': 'https://drive.google.com/drive/folders/1GcrPH8MwF2e6xtPtBx92HS7gCLCGmGuC?usp=sharing',
@@ -579,11 +593,14 @@
       var action = list
         ? '<span class="mono muted" style="font-size:12px">' + list.length + ' papers</span>'
         : '<a class="todo" href="' + esc(folderUrl) + '" target="_blank" rel="noopener noreferrer">View Papers ↗</a>';
-      var papers = list
+      var base = (BASE_PAPERS[t[0]] || []).map(function (p) {
+        return '<div class="base-paper"><span class="k">Base paper</span><a href="' + esc(p[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(p[0]) + ' ↗</a><span class="m">' + esc(p[2]) + '</span></div>';
+      }).join('');
+      var papers = base + (list
         ? '<ol class="paper-list">' + list.map(function (p) {
             return '<li><a href="' + esc(p[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(p[0]) + ' ↗</a></li>';
           }).join('') + '</ol>'
-        : '';
+        : '');
 
       return '<div class="topic-row">' +
         '<div class="row" style="gap:14px;min-width:0">' +
