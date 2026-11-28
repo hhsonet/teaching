@@ -60,6 +60,6 @@ Groups formed based on the initial class survey.
 </tbody>
 <tbody style="border-top:2px solid #94a3b8">
 <tr><td rowspan="2" style="border:1px solid #d1d5db;text-align:center;vertical-align:middle;color:#111827;background:#ffffff;font-weight:600;white-space:nowrap">Group 10</td><td style="border:1px solid #d1d5db;text-align:center;vertical-align:middle;color:#111827;background:#ffffff;">1</td><td style="border:1px solid #d1d5db;text-align:center;vertical-align:middle;color:#111827;background:#ffffff;text-align:left">Rakib Rahman</td><td style="border:1px solid #d1d5db;text-align:center;vertical-align:middle;color:#111827;background:#ffffff;"></td></tr>
-<tr><td style="border:1px solid #d1d5db;text-align:center;vertical-align:middle;color:#111827;background:#ffffff;">2</td><td style="border:1px solid #d1d5db;text-align:center;vertical-align:middle;color:#111827;background:#ffffff;text-align:left">Hreeru Chowdhury</td><td style="border:1px solid #d1d5db;text-align:center;vertical-align:middle;color:#111827;background:#ffffff;"></td></tr>
+<tr><td style="border:1px solid #d1d5db;text-align:center;vertical-align:middle;color:#111827;background:#ffffff;">2</td><td style="border:1px solid #d1d5db;text-align:center;vertical-align:middle;color:#111827;background:#ffffff;text-align:left">Hreevu Chowdhury</td><td style="border:1px solid #d1d5db;text-align:center;vertical-align:middle;color:#111827;background:#ffffff;"></td></tr>
 </tbody>
 </table>
