@@ -41,7 +41,7 @@ Each student keeps one log entry per class: what was learned, what to do, questi
 | [Project](project.md) | 25 |
 | [Paper survey](paper-survey.md) | 10 |
 | [Other team review](team-review.md) | 10 (5 + 5) |
-| [BD / top-50 university activity](bd-top50.md) | 5 |
+| [BD AI research survey](bd-top50.md) | 5 |
 | Midterm | 10 |
 | Final | 15 |
 | **Total** | **100** |

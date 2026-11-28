@@ -46,7 +46,7 @@
     ['Project', 25, 'Proposal 5 · Problem statement 10 · Implementation 10', ['Problem statement: what is the problem, and how will it be solved?', 'Ground it in 20–30 papers from venues like CVPR and EMNLP, 2025–2026', 'Based on class topics; prefer well-cited work or strong institutions', 'Ideas outside the syllabus are welcome', 'Selection L02 · Definition L05 · Final L06 · Progress L09 · Submit L12']],
     ['Paper survey', 10, 'Your own 15-minute video survey', ['Cover recent, impactful work in your field', 'Class presentation must be a video', 'Starts in week 4; week pairings 4+5, 5+6, 7+8, 9+10, 11+12']],
     ['Other team review', 10, 'Two reviews, 5 + 5', ['30-minute video', 'Starts around week 5 (TBC)']],
-    ['BD / Top-50 activity', 5, 'Map the researchers in your field', ['Find the people in BD doing the best work in this field, and what they work on', 'Top-50 universities, split across 5 groups', 'Find BD students in these labs and how their profiles looked at admission', 'Find where they usually publish']],
+    ['BD AI research survey', 5, 'AI research groups in Bangladesh', ['Part 1: AI research groups in Bangladesh, their mentors and where they publish', 'Part 2: Bangladeshi researchers in the top 50 AI labs worldwide', 'Part 3: how the researchers in Part 2 connect to the groups in Part 1', 'Part 4: self-evaluation against the researchers you found']],
     ['Midterm', 10, 'Lecture 7 · based on papers', ['Based on papers, including the paper your project selected']],
     ['Final', 15, 'Lecture 14 · based on other projects', ['Based on other teams’ projects', 'Report swap']]
   ];
@@ -81,7 +81,7 @@
         '15.5 Image translation',
         '15.6 StyleGAN'
       ]],
-      ['Survey on AI research from BD', 'Find the researchers in Bangladesh doing the best AI work, what they work on and where they publish.', 'survey', '']
+      ['Survey on AI research from BD', 'Find the researchers in Bangladesh doing the best AI work, what they work on and where they publish. Due in lecture 7.', 'survey', 'page:bd-top50']
     ]
   };
   var DESC = {
@@ -92,8 +92,8 @@
     'Finalize problem statement': 'Lock the problem statement before the midterm.',
     'Class log review': 'Bring your class log — 2 marks per class.',
     'Midterm exam': '10 marks. Based on papers, including your project’s selected paper.',
-    'Due · BD survey': 'BD / Top-50 university activity · 5 marks.',
-    'BD survey presentation': 'Present your BD / Top-50 findings.',
+    'Due · BD survey': 'Survey on AI research from BD · 5 marks.',
+    'BD survey presentation': 'Present your survey findings.',
     'Due · Diffusion (TBC)': 'Submission date to be confirmed.',
     'Project progress review': 'Implementation check-in. Implementation is worth 10 marks.',
     'Due · Project': 'Final project submission · 25 marks total.',
@@ -262,7 +262,7 @@
       '<div class="stack g2"><div class="sec-label">Course</div>' + nav + '</div>' +
       '<div class="stack g2"><button class="reset sec-label sec-toggle" data-act="toggleLecs"><span>Lectures</span><span class="chev" style="transform:' + (state.lecList ? 'rotate(180deg)' : 'none') + '">⌄</span></button>' + lecs + '</div>' +
       '<div class="stack g2"><div class="sec-label">Assignments</div>' + sub('project') + sub('survey') +
-      '<a class="link-item" href="' + link('groups') + '"><span>Student groups</span></a><a class="link-item" href="' + link('team-review') + '"><span>Other team review</span></a><a class="link-item" href="' + link('bd-top50') + '"><span>BD / Top-50 activity</span></a></div>' +
+      '<a class="link-item" href="' + link('groups') + '"><span>Student groups</span></a><a class="link-item" href="' + link('team-review') + '"><span>Other team review</span></a><a class="link-item" href="' + link('bd-top50') + '"><span>BD AI research survey</span></a></div>' +
       '<div class="stack g2"><div class="sec-label">Resources</div>' + sub('reading') + sub('pubs') +
       '<a class="link-item" href="' + link('announcements') + '"><span>Announcements</span></a><a class="link-item" href="https://udlbook.github.io/udlbook/"><span>UDL book</span><span class="arr">↗</span></a></div>' +
       '<button class="reset who" data-act="go:team"><span class="avatar">MJ</span><span class="stack g2" style="min-width:0"><span class="n1">Dr. A. S. M. Mahdee Jameel</span><span class="n2">Course teacher</span></span></button>' +
@@ -287,7 +287,7 @@
     ['SURVEY', 'Paper survey', 'Pick a paper to survey', '#go:survey'],
     ['TEAM', 'Other team review', 'Review another team\u2019s project', 'team-review'],
     ['GROUPS', 'Student groups', 'Groups formed from the initial class survey', 'groups'],
-    ['BD', 'BD / Top-50 activity', 'Map the researchers in your field', 'bd-top50'],
+    ['BD', 'BD AI research survey', 'AI research groups in Bangladesh', 'bd-top50'],
     ['NEWS', 'Announcements', 'Course updates', 'announcements'],
     ['GIT', 'GitHub repository', 'Course source and files', GITHUB]
   ];
