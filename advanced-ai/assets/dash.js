@@ -190,6 +190,10 @@
   var FACULTY = [
     { initials: 'MJ', name: 'Dr. Abu Shafin Mohammad Mahdee Jameel', title: 'Assistant Professor, Dept. of CSE & Director, CAIR', email: 'mahdee@cse.uiu.ac.bd' }
   ];
+  // Course support: faculty who help with the course but are not its teacher or TAs.
+  var SUPPORT = [
+    { initials: 'SF', name: 'Sheikh Mostofa Amir Foisol', title: 'Lecturer, Dept. of CSE', email: 'foisol@cse.uiu.ac.bd' }
+  ];
   // Teaching assistants. linkedin: profile URL; name links to it when set.
   var ASSISTANTS = [
     { name: 'Proshanta Kumer Das', designation: 'Machine Learning Engineer, Softwrd Limited', email: 'pdas2630001@mscse.uiu.ac.bd', linkedin: 'https://www.linkedin.com/in/proshanta-kumer-das/' },
@@ -459,16 +463,21 @@
   }
 
   function team() {
-    var f = FACULTY[0];
+    function cards(list) { return list.map(function (f) {
+      return '<div class="card people"><div class="av" style="flex:none;min-width:56px;height:56px;padding:0 12px;border-radius:999px;font-size:15px">' + f.initials + '</div>' +
+        '<div class="stack g6" style="min-width:0"><span style="font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.3;text-wrap:pretty">' + esc(f.name) + '</span><span class="muted" style="font-size:14px;line-height:1.45;text-wrap:pretty">' + esc(f.title) + '</span>' +
+        '<a class="person-mail" style="align-self:flex-start" href="mailto:' + esc(f.email) + '">' + esc(f.email) + '</a></div></div>';
+    }).join(''); }
+    function people(h, list) {
+      return list.length ? '<section class="stack g16"><h2 class="h2">' + h + '</h2><div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))">' + cards(list) + '</div></section>' : '';
+    }
     var ta = ASSISTANTS.map(function (t) {
       var name = t.linkedin ? '<a class="ta-link" href="' + esc(t.linkedin) + '" target="_blank" rel="noopener">' + esc(t.name) + '</a>' : '<span class="ta-link">' + esc(t.name) + '</span>';
       var mail = t.email ? '<a class="person-mail" href="mailto:' + esc(t.email) + '">' + esc(t.email) + '</a>' : '<span class="muted">—</span>';
       return '<tr><td>' + name + '</td><td>' + esc(t.designation) + '</td><td>' + mail + '</td></tr>';
     }).join('');
     return '<div class="stack g32"><div class="stack g8"><h1 class="h1">Teaching Team</h1><p class="sub">Faculty and teaching assistants for this course.</p></div>' +
-      '<section class="stack g16"><h2 class="h2">Course teacher</h2><div class="card people"><div class="av" style="flex:none;min-width:56px;height:56px;padding:0 12px;border-radius:999px;font-size:15px">' + f.initials + '</div>' +
-      '<div class="stack g6" style="min-width:0"><span style="font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.3;text-wrap:pretty">' + esc(f.name) + '</span><span class="muted" style="font-size:14px;line-height:1.45;text-wrap:pretty">' + esc(f.title) + '</span>' +
-      '<a class="person-mail" style="align-self:flex-start" href="mailto:' + esc(f.email) + '">' + esc(f.email) + '</a></div></div></section>' +
+      people('Course teacher', FACULTY) + people('Course support', SUPPORT) +
       '<section class="stack g16"><h2 class="h2">Teaching assistants</h2><div class="card ta-wrap"><table class="ta-table"><thead><tr><th>Name</th><th>Designation</th><th>Email</th></tr></thead><tbody>' + ta + '</tbody></table></div></section></div>';
   }
 
@@ -620,11 +629,11 @@
         papers +
         '</div>';
     }).join('');
-    return '<div class="stack g36"><div class="stack g10"><span class="eyebrow">Resources</span><h1 class="h1">Reading list</h1><p class="lede">Curated papers, links only. Target 40–50 papers from CVPR and EMNLP, 2025–2026, matching class topics.</p></div>' +
+    return '<div class="stack g36"><div class="stack g10"><span class="eyebrow">Resources</span><h1 class="h1">Reading list</h1><p class="lede">Curated papers, links only. Target 40–50 papers from top AI venues, 2025–2026, matching class topics.</p></div>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px">' +
       '<div class="card read-card"><b>Links only</b><span>Do not commit paper PDFs (copyright).</span></div>' +
       '<div class="card read-card"><b>Sources</b><span class="row wrap g6"><a href="https://arxiv.org/">arXiv</a><span class="dash">·</span><a href="https://aclanthology.org/">ACL Anthology</a><span class="dash">·</span><a href="https://openaccess.thecvf.com/">CVF Open Access</a></span></div>' +
-      '<div class="card read-card"><b>Venues</b><span>CVPR, EMNLP · 2025–2026</span></div></div>' +
+      '<div class="card read-card"><b>Venues</b><span>CVPR, ICCV, ICML, NeurIPS, ACL, EMNLP · 2025–2026</span></div></div>' +
       '<section class="stack g16"><h2 class="h2">By topic</h2><div class="card hid">' + topics + '</div></section></div>';
   }
 

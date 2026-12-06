@@ -16,6 +16,16 @@ Staff information is stored in the `_staffers` directory and rendered according 
 {{ staffer }}
 {% endfor %}
 
+{% assign support = site.staffers | where: 'role', 'Course Support' %}
+{% assign num_support = support | size %}
+{% if num_support != 0 %}
+## Course Support
+
+{% for staffer in support %}
+{{ staffer }}
+{% endfor %}
+{% endif %}
+
 {% assign teaching_assistants = site.staffers | where: 'role', 'Teaching Assistant' %}
 {% assign num_teaching_assistants = teaching_assistants | size %}
 {% if num_teaching_assistants != 0 %}
