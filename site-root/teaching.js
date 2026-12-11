@@ -17,6 +17,15 @@
       facts: [['Lectures', '12'], ['Assessment', '100 marks'], ['Book', 'Programming in ANSI C'], ['Format', 'Laboratory']],
       teacher: 'Hamudi Hasan Sonet', initials: 'HHS',
       teacherRole: 'Senior Programmer, UIU'
+    },
+    {
+      title: 'Research Workshop', href: 'research-workshop/', status: 'current',
+      meta: 'CAIR · Workshop',
+      desc: 'An 11-lecture hands-on series from research ideation to paper submission. No fee, limited seats.',
+      topics: ['Reading papers', 'Literature survey', 'Research gaps', 'Problem statement', 'Paper writing'],
+      facts: [['Lectures', '11'], ['Starts', 'Dec 21'], ['Fee', 'None'], ['Schedule', 'Monday mornings']],
+      teacher: 'CAIR', initials: 'CAIR',
+      teacherRole: 'Centre for Artificial Intelligence and Robotics'
     }
   ];
   var LABEL = { current: 'Current', past: 'Past' };

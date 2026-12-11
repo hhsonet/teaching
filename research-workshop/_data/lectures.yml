@@ -1,0 +1,29 @@
+# Lecture list. "label" is shown in the first column; "unit" groups the lectures.
+- label: "1"
+  unit: Foundations
+  title: What to Expect from this Course, How to Think Like a Researcher
+- label: "2"
+  unit: Foundations
+  title: How to Read a Paper
+- label: "3"
+  unit: Finding the problem
+  title: How to Do a Comprehensive Literature Survey in the Age of LLMs
+- label: "4"
+  unit: Finding the problem
+  title: How to Find Research Gaps
+- label: "5"
+  unit: Finding the problem
+  title: How to Formulate a Compelling Problem Statement (and Common Mistakes)
+- label: "6"
+  unit: Checkpoint
+  title: Review and Hands-on Writing
+- label: "7 & 8"
+  unit: From research to a story
+  title: From Research to a Story
+  detail: Think of the story first, before writing. Decide what to keep in a paper and what to omit.
+- label: "9 & 10"
+  unit: Writing the paper
+  title: Writing the Introduction, Contributions, Conclusion, Abstract and Title
+- label: "11"
+  unit: Submission
+  title: Hands-on Wrap-up and Paper Submission

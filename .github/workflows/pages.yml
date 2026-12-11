@@ -27,6 +27,10 @@ jobs:
         with:
           source: ./spl
           destination: ./_site/spl
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./research-workshop
+          destination: ./_site/research-workshop
       - name: Add landing page
         run: |
           sudo cp -r site-root/. _site/
