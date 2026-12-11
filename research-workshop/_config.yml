@@ -18,6 +18,7 @@ aux_links:
     - '/teaching/research-workshop/'
 footer_content: 'Teaching | HHS'
 
+current_lecture: 1 # bump each week
 github_url: 'https://github.com/hhsonet/teaching/tree/main/research-workshop'
 apply_url: 'https://forms.gle/t59EU2VyGS5zZrJK8'
 
