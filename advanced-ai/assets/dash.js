@@ -3,7 +3,16 @@
   var root = document.getElementById('app');
   var BASE = root.dataset.base || '';
   // Lecture dates (YYYY-MM-DD). A lecture without a date is one week after the one before it.
-  var LECTURE_DATES = { 1: '2026-11-14', 2: '2026-11-21', 3: '2026-11-28' };
+  // No classes on 5 or 12 December; the course resumes with lecture 4 on 19 December.
+  var LECTURE_DATES = {
+    1: '2026-11-14',
+    2: '2026-11-21',
+    3: '2026-11-28',
+    4: '2026-12-19',
+    5: '2026-12-26',
+    6: '2027-01-02',
+    7: '2027-01-09'
+  };
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var ymd = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   function lectureDate(n) {
@@ -16,7 +25,8 @@
     var set = parseInt(root.dataset.current, 10);
     if (set > 0) return Math.min(14, set);
     var today = ymd(new Date()), n = 1;
-    while (n < 14 && lectureDate(n + 1) <= today) n++;
+    // Continue the next scheduled lecture, keeping it current throughout its class date.
+    while (n < 14 && lectureDate(n) < today) n++;
     return n;
   })();
   var GITHUB = root.dataset.github || '#';
