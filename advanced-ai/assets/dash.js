@@ -113,6 +113,7 @@
   // Per-lecture materials. Paste links here: slides (PDF / Google Slides), notes, and papers [title, url].
   // Per-lecture files. book: [title, url, subtitle]; papers: [[title, url, subtitle], ...]
   // topicCode: false hides the topic's notebooks on that lecture (the Code card then says it will be available).
+  // books: [[title, url, subtitle], ...] several book entries; book holds a single one.
   // codeLinks: [[title, url, subtitle], ...] plain links to example code, such as a Drive folder of notebooks.
   var MATERIALS = {
     1: { slides: '', notes: '', papers: [] },
@@ -131,8 +132,20 @@
         ['GAN notebooks', 'https://drive.google.com/drive/folders/1F_SlUbzOmY5z9AU47mzOjuzTiMYHqq8E', 'Chapter 15 examples · Google Drive'],
         ['Attention & Transformers notebooks', 'https://drive.google.com/drive/folders/1Ow-yteuR-cTRpIUnlfBtZip5LmmSw6VE', 'Chapter 12 examples · Google Drive']
       ]
+    },
+    4: {
+      slides: '', notes: '', topicCode: false,
+      books: [
+        ['Understanding Deep Learning', 'https://udlbook.github.io/udlbook/', 'Chapter 12 · Transformers · sections 12.1 to 12.10'],
+        ['Understanding Deep Learning', 'https://udlbook.github.io/udlbook/', 'Chapter 18 · Diffusion models · sections 18.1 to 18.6']
+      ],
+      codeLinks: [
+        ['Attention & Transformers notebooks', 'https://drive.google.com/drive/folders/1Ow-yteuR-cTRpIUnlfBtZip5LmmSw6VE', 'Chapter 12 examples · Google Drive'],
+        ['Diffusion notebooks', 'https://drive.google.com/drive/folders/1HjwTQ1eQn9npra9QReuvg6btOz9Iiiqz', 'Chapter 18 examples · Google Drive']
+      ]
     }
   };
+  var booksOf = function (m) { return (m.book ? [m.book] : []).concat(m.books || []); };
   // Example code per topic, shown on every lecture of that topic. Keys match TOPICS names.
   // Notebooks stay in Google Drive; nothing is copied into this repo.
   // Each entry: [title, notebookDriveId, solutionDriveId, notebookOpen, solutionOpen]
@@ -440,11 +453,11 @@
       codeCards.push(c[3] ? mat('TODO', 'Code · TODO', nbUrl(c), c[0] + ' · Colab') : locked('Private', 'Code · TODO · locked'));
       if (c[2]) codeCards.push(c[4] ? mat('SOL', 'Code · Solution', solUrl(c), c[0] + ' · Colab') : locked('Code · Solution', 'Locked'));
     });
-    var posted = (m.slides ? 1 : 0) + (m.notes ? 1 : 0) + (m.book ? 1 : 0) + papers.length + codeLinks.length + code.filter(function (c) { return c[3]; }).length;
+    var posted = (m.slides ? 1 : 0) + (m.notes ? 1 : 0) + booksOf(m).length + papers.length + codeLinks.length + code.filter(function (c) { return c[3]; }).length;
     // Once anything is posted, only posted files are shown; until then, empty placeholders show what to expect.
     var mats = posted
       ? (m.slides ? [mat('PPT', 'Slides', m.slides, 'Lecture ' + pad(n))] : []).concat(m.notes ? [mat('TXT', 'Class notes', m.notes, 'Lecture ' + pad(n))] : [])
-          .concat(m.book ? [mat('BOOK', m.book[0], m.book[1], m.book[2] || 'Book')] : []).concat(papers)
+          .concat(booksOf(m).map(function (b) { return mat('BOOK', b[0], b[1], b[2] || 'Book'); })).concat(papers)
       : [mat('PPT', 'Slides', '', ''), mat('TXT', 'Class notes', '', ''), mat('PDF', 'Papers', '', '')];
     return '<div class="stack g32"><div class="stack g12"><button class="reset back" data-act="go:lectures">← All lectures</button>' +
       '<div class="row g10"><span class="eyebrow">Lecture ' + pad(n) + ' of 14</span>' + badge(st[0], st[1]) + '</div><h1 class="h1">' + h + '</h1><p class="sub">' + unit + '</p></div>' +
@@ -459,7 +472,7 @@
     var posted = 0, seen = [];
     var rows = L.map(function (l, i) {
       var n = i + 1, m = MATERIALS[n] || {}, papers = m.papers || [], code = codeFor(n);
-      posted += (m.slides ? 1 : 0) + (m.notes ? 1 : 0) + (m.book ? 1 : 0) + papers.length + (m.codeLinks || []).length;
+      posted += (m.slides ? 1 : 0) + (m.notes ? 1 : 0) + booksOf(m).length + papers.length + (m.codeLinks || []).length;
       code.forEach(function (c) { if (c[3] && seen.indexOf(c) < 0) { seen.push(c); posted++; } });
       var f = function (href, label) { return href ? '<a class="mchip" href="' + esc(href) + '">' + label + ' <span style="color:#a1a1aa">↗</span></a>' : '<span class="dash">—</span>'; };
       return '<div class="trow cols-mat" style="' + (n === CURRENT ? 'background:#fafafa' : '') + '"><span class="num">' + pad(n) + '</span><button class="reset" style="font-weight:500;justify-self:start" data-act="lec:' + n + '">' + l[0] + '</button>' +
