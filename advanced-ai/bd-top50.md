@@ -11,7 +11,7 @@ Starts in lecture 3. Due on 17 December 2026.
 
 ## Presentation
 
-View or upload the survey presentations in the [Google Drive folder](https://drive.google.com/drive/folders/14TDRJ-inzieQ9SdcnislclvxPoVU3uTn?usp=sharing).
+View the survey presentations in the [Google Drive folder](https://drive.google.com/drive/folders/14TDRJ-inzieQ9SdcnislclvxPoVU3uTn?usp=sharing).
 
 ## Part 1: AI research groups in Bangladesh
 
