@@ -111,5 +111,8 @@ Keep a personal GitHub repository as your programming practice portfolio, create
 
 ## Reference books
 
-1. [*Programming in ANSI C*](https://drive.google.com/file/d/1u0pgbXTC7BGAHU0Z-ncumaTCAC964hsq/view?usp=sharing) (5th edition or later), E. Balagurusamy
-2. *Teach Yourself C*, Herbert Schildt
+1. *C Programming: A Modern Approach* (2nd edition), K. N. King. Main text.
+2. [*Programming in ANSI C*](https://drive.google.com/file/d/1u0pgbXTC7BGAHU0Z-ncumaTCAC964hsq/view?usp=sharing) (5th edition or later), E. Balagurusamy
+3. *The C Programming Language* (2nd edition), B. W. Kernighan and D. M. Ritchie
+4. *Teach Yourself C*, Herbert Schildt
+5. [*Beej's Guide to C Programming*](https://beej.us/guide/bgc/), Brian Hall. Free online.

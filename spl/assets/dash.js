@@ -300,7 +300,7 @@
       return '<div class="card cn-i"><span class="cn-d">' + c.day + '</span><span class="cn-b"><b>' + DAYFULL[c.day] + '</b><span>' + clock(hm(c.start)) + ' – ' + clock(hm(c.end)) + '</span></span>' + (c.room ? '<span class="cn-r">Room ' + esc(c.room) + '</span>' : '') + '</div>';
     }).join('');
   }
-  var BOOKS = [['Programming in ANSI C', 'E. Balagurusamy · 5th edition or later', 'https://drive.google.com/file/d/1u0pgbXTC7BGAHU0Z-ncumaTCAC964hsq/view?usp=sharing'], ['Teach Yourself C', 'Herbert Schildt']];
+  var BOOKS = [['C Programming: A Modern Approach', 'K. N. King · 2nd edition · main text'], ['Programming in ANSI C', 'E. Balagurusamy · 5th edition or later', 'https://drive.google.com/file/d/1u0pgbXTC7BGAHU0Z-ncumaTCAC964hsq/view?usp=sharing'], ['The C Programming Language', 'B. W. Kernighan and D. M. Ritchie · 2nd edition'], ['Teach Yourself C', 'Herbert Schildt'], ["Beej's Guide to C Programming", 'Brian Hall · free online', 'https://beej.us/guide/bgc/']];
   function assessTiles() {
     var segs = PARTS.map(function (p, i) { return '<i title="' + esc(p[0]) + ' · ' + p[1] + '" style="flex:' + p[1] + ';background:' + SHADES[i] + '"></i>'; }).join('');
     var tiles = PARTS.map(function (p, i) {
