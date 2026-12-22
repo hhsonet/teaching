@@ -7,7 +7,7 @@ description: Course topics, class materials and grading.
 
 # CSE 1112: Structured Programming Language Laboratory
 
-A 12-session lab in structured C programming. You move from basics, functions and loops through arrays, strings, structures and pointers, and finish with a team project.
+A 12-session, hands-on lab in C. Starting from functions and loops, you work through arrays, strings, structures and pointers, then bring it all together in a team project.
 
 ## Counseling hours
 
@@ -28,14 +28,14 @@ A 12-session lab in structured C programming. You move from basics, functions an
 |---|---|
 | CO1 | Describe the structured programming language features. |
 | CO2 | Design, compile and execute software programs to solve basic to moderate problems using a popular IDE. |
-| CO3 | Implementation of modular programs using different data structures like array, structures. |
+| CO3 | Implement modular programs using different data structures such as arrays and structures. |
 | CO4 | Work in a team and organize a project using abstraction through structures. |
 
 ## Course plan
 
 | Lecture | Topic | Details | CO |
 |---|---|---|---|
-| 1 | Basics | Review of ICS: input and output, variables, operators, selection statements, loop | CO1, CO2 |
+| 1 | Basics | Review of ICS: input and output, variables, operators, selection statements, loops | CO1, CO2 |
 | 2 | Function & Loop | Functions with parameters and return values; for, while and do-while loops | CO1, CO2 |
 | 3 | Array | One- and two-dimensional arrays; passing arrays to functions. **Class Test 01** (lectures 1 and 2) | CO2, CO3 |
 | 4 | String | Character arrays; string library functions such as strlen, strcpy and strcmp | CO2, CO3 |
@@ -45,23 +45,32 @@ A 12-session lab in structured C programming. You move from basics, functions an
 | 8 | Structure | Passing structures to functions; nested structures. **Class Test 02** | CO3 |
 | 9 | Pointer | Pointer declaration, address and dereference operators | CO1, CO3 |
 | 10 | Pointer | Pointers with arrays, strings and functions. **Class Test 03** | CO1, CO3 |
-| 11 | Project | Team project: a modular program using structures and functions, file | CO4 |
+| 11 | Project | Team project: a modular program using structures, functions and files | CO3, CO4 |
 | 12 | **Final Exam** | Covers lectures 7 to 11 | CO2, CO3 |
 
 ## Assessment
 
 | Assessment type | Marks | Details |
 |---|---|---|
-| Attendance | 5 | Full marks for attending 10 or more classes; 2 absences ignored |
-| Assignment | 10 | 10 weekly progress logs, 1 mark each |
-| Project & Viva | 20 | Team project with an individual viva (CO4) |
-| Class performance | 25 | Base score, plus bonus for assignments and active participation |
+| Attendance | 5 | Full marks for attending 10 or more of the 12 lectures; 2 absences ignored |
+| Assignment | 10 | 10 progress logs in your GitHub practice repository, 1 mark each |
+| Project & Viva | 20 | Team project with an individual viva (CO3, CO4) |
+| Class performance | 25 | Base score from the class tests (best 2 of 3), plus bonus for active participation |
 | Mid-term exam | 20 | Covers lectures 1 to 5 |
 | Final exam | 20 | Covers lectures 7 to 11 |
 | **Total** | **100** | |
 
-- **Class performance:** calculated from the best 2 of the 3 class tests as the base. Additional marks may be awarded for assignments and active participation in class activities.
+- **Class performance:** calculated from the best 2 of the 3 class tests as the base. Additional marks may be awarded for active participation in class activities.
 - **Project & Viva:** teams of 3 students build a C program that solves a real-world scenario. The project uses structures, functions and file handling together.
+
+## Practice repository
+
+Keep a personal GitHub repository as your programming practice portfolio, created from the [course template](https://github.com/hhsonet/teaching-spl-programming-practice-template). It holds your 10 progress logs (Assignment, 10 marks).
+
+- Fill in your name, student ID, section and trimester in the README, and write your learning goal.
+- After each lecture (except the midterm and final), push that week's exercises and solutions, the errors you met and how you fixed them, and a short reflection, and update `PROGRESS.md`.
+- Push regularly, not all at once at the end: each log is worth 1 mark and is checked from the commit history.
+- For extra practice, solve problems on [CC Studio](https://cc.hhsonet.com) and add your solutions to the repository.
 
 ## Grading scale
 
@@ -83,11 +92,12 @@ A 12-session lab in structured C programming. You move from basics, functions an
 
 | Policy | Details |
 |---|---|
-| Attendance | Attend at least 10 of the 12 classes for full attendance marks. 2 absences are ignored. |
-| Late work | Submit weekly progress logs and the project by the stated deadline. Late work may lose marks. |
+| Attendance | Attend at least 10 of the 12 lectures for full attendance marks. 2 absences are ignored. |
+| Late work | Submit each progress log and the project by the stated deadline. Late work may lose marks. |
 | Class tests | The best 2 of 3 class tests count. Missed tests are not retaken unless the instructor approves. |
 | Academic integrity | Write your own code. Copying code from classmates or online, or sharing yours, is plagiarism and is reported under university rules. |
 | Teamwork | Every team member must contribute to the project. Marks may differ between members. |
+| AI tools | AI tools (such as ChatGPT or Copilot) may not be used to write code for class tests, exams or the project. Every team member must be able to explain each line of their own code in the viva. |
 
 ## Tools
 
@@ -96,6 +106,8 @@ A 12-session lab in structured C programming. You move from basics, functions an
 | GCC | C compiler used to build and run programs. |
 | Code editor or IDE | Write code, for example VS Code or Code::Blocks. |
 | Terminal | Compile and run programs from the command line. |
+| GitHub | Hosts your practice repository for the progress logs. |
+| CC Studio | Online platform for class tests and exams, also open for practice ([cc.hhsonet.com](https://cc.hhsonet.com)). |
 
 ## Reference books
 

@@ -2,7 +2,7 @@
 
 CSE 1112, Structured Programming Language Laboratory, United International University. Live site: https://hhsonet.github.io/teaching/spl/
 
-A 12-session lab in structured C programming. You move from basics, functions and loops through arrays, strings, structures and pointers, and finish with a team project.
+A 12-session, hands-on lab in C. Starting from functions and loops, you work through arrays, strings, structures and pointers, then bring it all together in a team project.
 
 ## Pages
 

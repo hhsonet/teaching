@@ -13,7 +13,7 @@ Teams of three students design and build a C program that addresses a practical,
 
 - **Team size:** three students per team. Submit one set of files listing all three names.
 - **Scenario:** a practical problem that involves records to be stored, searched and updated.
-- **Schedule:** team formation and scenario approval by class 5, before the midterm. Design in week 10. Implementation, submission and demonstration in week 11.
+- **Schedule:** team formation and scenario approval by lecture 5, before the midterm. Design in lecture 10. Implementation, submission and demonstration in lecture 11.
 
 ## Scenario options
 
@@ -52,7 +52,7 @@ All members review the final code together before submission.
 - Source code (.c and .h files), with a header comment and a comment for every function
 - A sample data file, with representative test input and the expected output
 - A project report of 2 to 4 pages, covering the scenario, the structures and functions, compilation and execution instructions, and a table of individual contributions
-- A demonstration in week 11, in which each member explains their own component
+- A demonstration in lecture 11, in which each member explains their own component
 
 ## Assessment (20 marks)
 

@@ -49,14 +49,14 @@
   var TOPICS = [['Basics', 1, 1], ['Function & Loop', 2, 2], ['Array', 3, 3], ['String', 4, 4], ['Structure', 7, 8], ['Pointer', 9, 10]];
   var UNIT_OF = { Basics: 0, 'Function & Loop': 1, Array: 2, String: 3, Structure: 4, Pointer: 5 };
   var PARTS = [
-    ['Attendance', 5, 'Full marks for attending 10 or more classes; 2 absences ignored', ['There are 12 classes in total', 'Full marks for attending 10 or more classes', '2 absences are ignored']],
-    ['Assignment', 10, '10 weekly progress logs, 1 mark each', ['10 weekly progress logs', '1 mark for each log']],
-    ['Project & Viva', 20, 'Team project with an individual viva (CO4)', ['Teams of 3 students build a C program that solves a real-world scenario', 'The project uses structures, functions and file handling together', 'Team project in lecture 11', 'Viva: each member explains their own component']],
-    ['Class Performance', 25, 'Base score, plus bonus for assignments and active participation', ['The base score is the best 2 of the 3 class tests (Class Test 01, 02 and 03)', 'Additional marks may be awarded for assignments and active participation in class activities']],
+    ['Attendance', 5, 'Full marks for attending 10 or more of the 12 lectures; 2 absences ignored', ['There are 12 lectures in total', 'Full marks for attending 10 or more lectures', '2 absences are ignored']],
+    ['Assignment', 10, '10 progress logs in your GitHub practice repository, 1 mark each', ['One progress log for each lecture except the midterm and final', 'Kept in your own GitHub practice repository, made from the course template', 'Push regularly: each log is checked from the commit history', '1 mark for each log']],
+    ['Project & Viva', 20, 'Team project with an individual viva (CO3, CO4)', ['Teams of 3 students build a C program that solves a real-world scenario', 'The project uses structures, functions and file handling together', 'Team project in lecture 11', 'Viva: each member explains their own component']],
+    ['Class Performance', 25, 'Base score from the class tests (best 2 of 3), plus bonus for active participation', ['The base score is the best 2 of the 3 class tests (Class Test 01, 02 and 03)', 'Additional marks may be awarded for active participation in class activities']],
     ['Mid-Term Exam', 20, 'Covers lectures 1 to 5', ['Lecture 6', 'Covers lectures 1 to 5']],
     ['Final Exam', 20, 'Covers lectures 7 to 11', ['Lecture 12', 'Covers lectures 7 to 11']]
   ];
-  var WHEN = ['Every class', 'Weekly', 'L11', 'L03 · L08 · L10', 'L06', 'L12'];
+  var WHEN = ['Every lecture', 'Each lecture', 'L11', 'L03 · L08 · L10', 'L06', 'L12'];
   var TL = { topic: 'Lecture', due: 'Due', review: 'Review', project: 'Project', survey: 'Survey', exam: 'Exam', ct: 'Class test', log: 'Class log', admin: 'Overview' };
   var DESC = {
     'Review of ICS': 'Input and output, variables, operators, selection statements and loops from Introduction to Computer Systems.',
@@ -79,14 +79,14 @@
     8: 'Passing structures to functions; nested structures. Class Test 02',
     9: 'Pointer declaration, address and dereference operators',
     10: 'Pointers with arrays, strings and functions. Class Test 03',
-    11: 'Team project: a modular program using structures and functions, file',
+    11: 'Team project: a modular program using structures, functions and files',
     12: 'Covers lectures 7 to 11'
   };
   // Per-lecture materials. Paste links here: slides (PDF / Google Slides), notes, and papers [title, url].
   var MATERIALS = {
     1: { slides: '', notes: '', papers: [] }
   };
-  var COS = [['CO1', 'Describe the structured programming language features.'], ['CO2', 'Design, compile and execute software programs to solve basic to moderate problems using a popular IDE.'], ['CO3', 'Implementation of modular programs using different data structures like array, structures.'], ['CO4', 'Work in a team and organize a project using abstraction through structures.']];
+  var COS = [['CO1', 'Describe the structured programming language features.'], ['CO2', 'Design, compile and execute software programs to solve basic to moderate problems using a popular IDE.'], ['CO3', 'Implement modular programs using different data structures such as arrays and structures.'], ['CO4', 'Work in a team and organize a project using abstraction through structures.']];
 
   var FACULTY = [
     { initials: 'HHS', name: 'Hamudi Hasan Sonet', title: 'Senior Programmer, United International University', email: 'sonet@admin.uiu.ac.bd' }
@@ -203,7 +203,9 @@
     ['WEB', 'C reference', 'Language and library reference', 'https://en.cppreference.com/w/c'],
     ['WEB', 'GCC compiler', 'Download and install instructions', 'https://gcc.gnu.org/install/'],
     ['WEB', 'Code::Blocks', 'Free C IDE, download the installer with GCC (mingw-setup)', 'https://www.codeblocks.org/downloads/binaries/'],
-    ['WEB', 'Online C compiler', 'Run code in the browser, no setup', 'https://www.onlinegdb.com/online_c_compiler']
+    ['WEB', 'Online C compiler', 'Run code in the browser, no setup', 'https://www.onlinegdb.com/online_c_compiler'],
+    ['GIT', 'Practice repository template', 'Create your own progress-log repository from this template', 'https://github.com/hhsonet/teaching-spl-programming-practice-template'],
+    ['WEB', 'CC Studio', 'Class tests, exams and practice problems', 'https://cc.hhsonet.com']
   ];
   function resCards(list) {
     return list.map(function (r) {
@@ -255,7 +257,7 @@
     }).join('');
     return '<div class="stack g40">' +
       '<section class="hero">' + heroArt() + '<div class="hero-in"><span class="pill"><i></i>CSE 1112 · Dept. of CSE · United International University</span><h1>Structured Programming Language</h1>' +
-      '<p>A 12-session lab in structured C programming. You move from basics, functions and loops through arrays, strings, structures and pointers, and finish with a team project.</p>' +
+      '<p>A 12-session, hands-on lab in C. Starting from functions and loops, you work through arrays, strings, structures and pointers, then bring it all together in a team project.</p>' +
       '<div class="row wrap g8"><button class="reset btn btn-dark btn-lg" data-act="lec:' + c + '">Continue · Lecture ' + pad(c) + ' <span style="opacity:.6">→</span></button><button class="reset btn btn-out btn-lg" data-act="go:lectures">View schedule</button><a class="btn btn-out btn-lg noul" href="' + link('problem-sets') + '">Problem sets</a></div></div>' +
       '<div class="hero-stats"><div><span class="k">Progress</span><span class="big">' + pad(c) + '<span class="of"> / 12</span></span><span class="bar"><i style="width:' + (c / 12 * 100) + '%"></i></span></div>' +
       '<div><span class="k">This week</span><span class="big">' + h[0] + '</span><span class="k" style="font-weight:400">' + curUnit + (classDates(c) ? ' · ' + classDates(c) : '') + '</span></div>' +
@@ -282,15 +284,16 @@
   var GRADES = [['90 to 100', 'A', '4.00'], ['86 to 89', 'A-', '3.67'], ['82 to 85', 'B+', '3.33'], ['78 to 81', 'B', '3.00'], ['74 to 77', 'B-', '2.67'], ['70 to 73', 'C+', '2.33'], ['66 to 69', 'C', '2.00'], ['62 to 65', 'C-', '1.67'], ['58 to 61', 'D+', '1.33'], ['55 to 57', 'D', '1.00'], ['Below 55', 'F', '0.00']];
   // Course policies. Edit the wording to match the course rules.
   var POLICIES = [
-    ['Attendance', 'Attend at least 10 of the 12 classes for full attendance marks. 2 absences are ignored.'],
-    ['Late work', 'Submit weekly progress logs and the project by the stated deadline. Late work may lose marks.'],
+    ['Attendance', 'Attend at least 10 of the 12 lectures for full attendance marks. 2 absences are ignored.'],
+    ['Late work', 'Submit each progress log and the project by the stated deadline. Late work may lose marks.'],
     ['Class tests', 'The best 2 of 3 class tests count. Missed tests are not retaken unless the instructor approves.'],
     ['Academic integrity', 'Write your own code. Copying code from classmates or online, or sharing yours, is plagiarism and is reported under university rules.'],
-    ['Teamwork', 'Every team member must contribute to the project. Marks may differ between members.']
+    ['Teamwork', 'Every team member must contribute to the project. Marks may differ between members.'],
+    ['AI tools', 'AI tools (such as ChatGPT or Copilot) may not be used to write code for class tests, exams or the project. Every team member must be able to explain each line of their own code in the viva.']
   ];
   // Course outcomes covered by each lecture, in lecture order. Check against the course outcome mapping.
-  var LEC_CO = [['CO1', 'CO2'], ['CO1', 'CO2'], ['CO2', 'CO3'], ['CO2', 'CO3'], ['CO1', 'CO2'], ['CO1', 'CO2'], ['CO3'], ['CO3'], ['CO1', 'CO3'], ['CO1', 'CO3'], ['CO4'], ['CO2', 'CO3']];
-  var TOOLS = [['GCC', 'C compiler used to build and run programs.'], ['Code editor or IDE', 'Write code, for example VS Code or Code::Blocks.'], ['Terminal', 'Compile and run programs from the command line.']];
+  var LEC_CO = [['CO1', 'CO2'], ['CO1', 'CO2'], ['CO2', 'CO3'], ['CO2', 'CO3'], ['CO1', 'CO2'], ['CO1', 'CO2'], ['CO3'], ['CO3'], ['CO1', 'CO3'], ['CO1', 'CO3'], ['CO3', 'CO4'], ['CO2', 'CO3']];
+  var TOOLS = [['GCC', 'C compiler used to build and run programs.'], ['Code editor or IDE', 'Write code, for example VS Code or Code::Blocks.'], ['Terminal', 'Compile and run programs from the command line.'], ['GitHub', 'Hosts your practice repository for the progress logs.'], ['CC Studio', 'Online platform for class tests and exams, also open for practice (cc.hhsonet.com).']];
   var DAYFULL = { Sat: 'Saturday', Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday' };
   function counselRows() {
     return COUNSELING.filter(function (c) { return c.kind !== 'class'; }).map(function (c) {
@@ -310,12 +313,13 @@
     var books = BOOKS.map(function (b, i) { return '<tr><td class="c-n">' + (i + 1) + '</td><td class="c-ty">' + (b[2] ? '<a href="' + esc(b[2]) + '" target="_blank" rel="noopener">' + esc(b[0]) + ' ↗</a>' : esc(b[0])) + '</td><td class="c-dt">' + esc(b[1]) + '</td></tr>'; }).join('');
     var sec = function (title, body) { return '<section class="stack g16"><h2 class="h2">' + title + '</h2>' + body + '</section>'; };
     var tbl = function (head, body) { return '<div class="card ta-wrap"><table class="ev-table" style="min-width:420px"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>'; };
-    return '<div class="stack g32"><div class="stack g8"><span class="eyebrow">CSE 1112 · Fall 2026</span><h1 class="h1">Syllabus</h1><p class="lede">A 12-session lab in structured C programming. You move from basics, functions and loops through arrays, strings, structures and pointers, and finish with a team project.</p></div>' +
+    return '<div class="stack g32"><div class="stack g8"><span class="eyebrow">CSE 1112 · Fall 2026</span><h1 class="h1">Syllabus</h1><p class="lede">A 12-session, hands-on lab in C. Starting from functions and loops, you work through arrays, strings, structures and pointers, then bring it all together in a team project.</p></div>' +
       sec('Counseling hours', '<div class="cn-grid">' + counselRows() + '</div>') +
       sec('Prerequisites', tbl('<th>Course</th><th>Why it matters</th>', '<tr><td class="c-ty">Introduction to Computer Systems (ICS)</td><td class="c-dt">Lecture 1 builds on input and output, variables, operators, selection statements and loops from ICS.</td></tr>')) +
       sec('Course outcomes', '<div class="co-hint">' + COS.map(function (c) { return '<div><b>' + c[0] + '</b><span>' + esc(c[1]) + '</span></div>'; }).join('') + '</div>') +
       sec('Course plan', lecTable(true)) +
       sec('Assessment &amp; Evaluation Details', assessTiles()) +
+      sec('Practice repository', '<div class="card ta-wrap" style="padding:16px 20px"><p class="c-dt" style="margin:0 0 8px">Keep a personal GitHub repository as your programming practice portfolio, created from the <a href="https://github.com/hhsonet/teaching-spl-programming-practice-template" target="_blank" rel="noopener">course template ↗</a>. It holds your 10 progress logs (Assignment, 10 marks).</p><ul class="c-dt" style="margin:0;padding-left:1.2em"><li>Fill in your name, student ID, section and trimester in the README, and write your learning goal.</li><li>After each lecture (except the midterm and final), push that week\'s exercises and solutions, the errors you met and how you fixed them, and a short reflection, and update PROGRESS.md.</li><li>Push regularly, not all at once at the end: each log is worth 1 mark and is checked from the commit history.</li><li>For extra practice, solve problems on <a href="https://cc.hhsonet.com" target="_blank" rel="noopener">CC Studio ↗</a> and add your solutions to the repository.</li></ul></div>') +
       sec('Grading scale', '<div class="card gs">' + GRADES.map(function (g) { return '<div class="gs-i' + (g[1] === 'F' ? ' f' : '') + (['A', 'A-'].indexOf(g[1]) > -1 ? ' gold' : ['B+', 'B'].indexOf(g[1]) > -1 ? ' hi' : ['B-', 'C+', 'C'].indexOf(g[1]) > -1 ? ' yel' : '') + '"><b>' + g[1] + '</b><span class="gs-p">' + g[2] + '</span><span class="gs-r">' + g[0].replace(' to ', '–') + '</span></div>'; }).join('') + '</div>') +
       sec('Policies', tbl('<th>Policy</th><th>Details</th>', POLICIES.map(function (p) { return '<tr><td class="c-ty">' + esc(p[0]) + '</td><td class="c-dt">' + esc(p[1]) + '</td></tr>'; }).join(''))) +
       sec('Tools', tbl('<th>Tool</th><th>Use</th>', TOOLS.map(function (t) { return '<tr><td class="c-ty">' + esc(t[0]) + '</td><td class="c-dt">' + esc(t[1]) + '</td></tr>'; }).join(''))) +
@@ -416,7 +420,7 @@
         'Solutions are released after the deadline (to be announced).'
       ],
       assess: [
-        'Attendance: full marks for attending 10 or more classes. 2 absences are ignored.',
+        'Attendance: full marks for attending 10 or more of the 12 lectures. 2 absences are ignored.',
         'Class performance: your work in class counts toward the 25 marks.',
         'Next class: Function & Loop.'
       ]
@@ -482,7 +486,7 @@
         'Next to learn: recursion and pointers.'
       ],
       assess: [
-        'Attendance: full marks for attending 10 or more classes. 2 absences are ignored.',
+        'Attendance: full marks for attending 10 or more of the 12 lectures. 2 absences are ignored.',
         'Class Test 01 covers lectures 1 and 2.',
         'Next class: Array.'
       ]
@@ -635,8 +639,8 @@
         '<span class="row wrap g6" style="min-width:0">' + (papers.length ? papers.map(function (p) { return '<a class="pchip" href="' + esc(p[1]) + '" title="' + esc(p[0]) + '">' + esc(p[0]) + '</a>'; }).join('') : '<span class="dash">—</span>') + '</span></div>';
     }).join('');
     return '<div class="stack g32"><div class="between wrap" style="align-items:flex-end;gap:16px"><div class="stack g8"><h1 class="h1">Materials</h1><p class="sub">Course files, tools and links, plus slides, notes and readings for every lecture.</p></div><span class="pill-count">' + (posted ? posted + ' files posted' : 'Nothing posted yet') + '</span></div>' +
-      '<section class="stack g16"><h2 class="h2">Course files</h2><div class="mats wrapt">' + resCards(pick(['Problem sets', 'Code', 'Super Simple C', 'Programming in ANSI C', 'Teach Yourself C'])) + '</div></section>' +
-      '<section class="stack g16"><h2 class="h2">Tools &amp; references</h2><div class="mats wrapt">' + resCards(pick(['GCC compiler', 'Code::Blocks', 'Online C compiler', 'C reference'])) + '</div></section>' +
+      '<section class="stack g16"><h2 class="h2">Course files</h2><div class="mats wrapt">' + resCards(pick(['Problem sets', 'Code', 'Super Simple C', 'Programming in ANSI C', 'Teach Yourself C', 'Practice repository template'])) + '</div></section>' +
+      '<section class="stack g16"><h2 class="h2">Tools &amp; references</h2><div class="mats wrapt">' + resCards(pick(['GCC compiler', 'Code::Blocks', 'Online C compiler', 'C reference', 'CC Studio'])) + '</div></section>' +
       '<section class="stack g16"><h2 class="h2">Lecture materials</h2><div class="card sx"><div class="tbl"><div class="thead cols-mat"><span>#</span><span>Topic</span><span>Slides</span><span>Notes</span><span>Readings</span></div>' + rows + '</div></div></section></div>';
   }
 
@@ -686,7 +690,7 @@
     facts: [
       ['Team size', 'Three students per team. Submit one set of files listing all three names.'],
       ['Scenario', 'A practical problem that involves records to be stored, searched and updated.'],
-      ['Schedule', 'Team formation and scenario approval by class 5, before the midterm. Design in week 10. Implementation, submission and demonstration in week 11.']
+      ['Schedule', 'Team formation and scenario approval by lecture 5, before the midterm. Design in lecture 10. Implementation, submission and demonstration in lecture 11.']
     ],
     scenarios: [
       ['Hostel room allocation', 'Rooms, residents, bed assignments and vacancy reports, with allocations saved to a file'],
@@ -716,7 +720,7 @@
       'Source code (.c and .h files), with a header comment and a comment for every function',
       'A sample data file, with representative test input and the expected output',
       'A project report of 2 to 4 pages, covering the scenario, the structures and functions, compilation and execution instructions, and a table of individual contributions',
-      'A demonstration in week 11, in which each member explains their own component'
+      'A demonstration in lecture 11, in which each member explains their own component'
     ],
     rubric: [
       ['Working menu and features', 3], ['Correct use of structures', 3], ['Modular functions', 3], ['File handling and data persistence', 3],
@@ -744,7 +748,7 @@
     var legend = '<ul class="pj-leg">' + P.rubric.map(function (r, i) { return '<li data-i="' + i + '" data-m="' + r[1] + '" data-n="' + esc(r[0].split(':')[0]) + '"><i style="background:' + SHADES[i % 7] + '"></i><span>' + esc(r[0]) + '</span><b class="mono">' + r[1] + '</b></li>'; }).join('') + '</ul>';
     var rubric = donut + legend;
     return '<div class="stack g36"><div class="stack g10"><span class="eyebrow">Assignment · ' + total + ' marks</span><h1 class="h1">Project</h1><p class="lede">' + esc(P.intro) + '</p></div>' +
-      '<div class="stats">' + stat('Marks', String(total), 'including a 5-mark viva') + stat('Team size', '3', 'students') + stat('Approval', 'Class 5', 'team and scenario') + stat('Submit', 'Week 11', 'demo and viva') + '</div>' +
+      '<div class="stats">' + stat('Marks', String(total), 'including a 5-mark viva') + stat('Team size', '3', 'students') + stat('Approval', 'Lecture 5', 'team and scenario') + stat('Submit', 'Lecture 11', 'demo and viva') + '</div>' +
       sec('Overview', '<div class="pj-grid">' + facts + '</div>') +
       sec('Scenario options', '<div class="pj-grid">' + scen + '</div><p class="muted" style="font-size:13px;margin:0">' + esc(P.scenarioNote) + '</p>') +
       sec('Technical requirements', '<div class="card"><ol class="pj-req">' + reqs + '</ol></div><p class="muted" style="font-size:13px;margin:0">' + esc(P.modules) + '</p>') +

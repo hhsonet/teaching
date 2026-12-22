@@ -16,6 +16,7 @@ Course files, tools and links, plus slides, notes and readings for every lecture
 - [Super Simple C](https://docs.google.com/presentation/d/1cxrnU-0y0p0pd4w1PfB-6gL7NcBBKg1Q/edit?usp=drive_link): slide deck introducing C programming
 - [Programming in ANSI C](https://drive.google.com/file/d/1u0pgbXTC7BGAHU0Z-ncumaTCAC964hsq/view?usp=sharing): E. Balagurusamy, 5th edition or later
 - *Teach Yourself C*: Herbert Schildt
+- [Practice repository template](https://github.com/hhsonet/teaching-spl-programming-practice-template): create your own progress-log repository from this template
 
 ## Tools and references
 
@@ -23,6 +24,7 @@ Course files, tools and links, plus slides, notes and readings for every lecture
 - [Code::Blocks](https://www.codeblocks.org/downloads/binaries/): free C IDE, download the installer with GCC (mingw-setup)
 - [Online C compiler](https://www.onlinegdb.com/online_c_compiler): run code in the browser, no setup
 - [C reference](https://en.cppreference.com/w/c): language and library reference
+- [CC Studio](https://cc.hhsonet.com): class tests, exams and practice problems
 
 ## Lecture materials
 
