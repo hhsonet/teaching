@@ -199,7 +199,6 @@
     ['C', 'Code', 'Example programs, one folder per lecture', GITHUB + '/code'],
     ['SLIDE', 'Super Simple C', 'Slide deck introducing C programming', 'https://docs.google.com/presentation/d/1cxrnU-0y0p0pd4w1PfB-6gL7NcBBKg1Q/edit?usp=drive_link'],
     ['BOOK', 'Programming in ANSI C', 'E. Balagurusamy · 5th edition or later', 'https://drive.google.com/file/d/1u0pgbXTC7BGAHU0Z-ncumaTCAC964hsq/view?usp=sharing'],
-    ['BOOK', 'Teach Yourself C', 'Herbert Schildt', ''],
     ['WEB', 'C reference', 'Language and library reference', 'https://en.cppreference.com/w/c'],
     ['WEB', 'GCC compiler', 'Download and install instructions', 'https://gcc.gnu.org/install/'],
     ['WEB', 'Code::Blocks', 'Free C IDE, download the installer with GCC (mingw-setup)', 'https://www.codeblocks.org/downloads/binaries/'],
@@ -268,7 +267,7 @@
       '<div class="card person-card"><span class="k">Course teacher</span><div class="row" style="gap:14px"><span class="av hhs" style="width:44px;height:44px;font-size:14px">HHS</span><span class="stack g3" style="min-width:0"><span style="font-size:15px;font-weight:600;line-height:1.3;text-wrap:pretty">Hamudi Hasan Sonet</span><span class="muted" style="font-size:13px;line-height:1.4">Senior Programmer, United International University</span></span></div>' +
       '<div class="row wrap g8" style="margin-top:auto"><a class="btn btn-dark noul" href="mailto:sonet@admin.uiu.ac.bd"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 5L2 7"></path></svg>sonet@admin.uiu.ac.bd</a><button class="reset btn btn-out" data-act="go:team">Counseling</button></div></div>' +
       '<div class="card person-card"><span class="k">Reference books</span><div class="stack g12"><div class="row" style="gap:14px"><span class="book">C</span><span class="stack g3" style="min-width:0"><span style="font-size:15px;font-weight:600;line-height:1.3"><a class="noul" style="color:inherit" href="https://drive.google.com/file/d/1u0pgbXTC7BGAHU0Z-ncumaTCAC964hsq/view?usp=sharing" target="_blank" rel="noopener">Programming in ANSI C ↗</a></span><span class="muted" style="font-size:13px">E. Balagurusamy · 5th edition or later</span></span></div>' +
-      '<div class="row" style="gap:14px"><span class="book" style="background:#3f3f46">C</span><span class="stack g3" style="min-width:0"><span style="font-size:15px;font-weight:600;line-height:1.3">Teach Yourself C</span><span class="muted" style="font-size:13px">Herbert Schildt</span></span></div></div></div></div>' +
+      '<div class="row" style="gap:14px"><span class="book" style="background:#3f3f46">C</span><span class="stack g3" style="min-width:0"><span style="font-size:15px;font-weight:600;line-height:1.3">C Programming: A Modern Approach</span><span class="muted" style="font-size:13px">K. N. King · main text</span></span></div></div></div></div>' +
       '<div class="card hid"><div class="between" style="padding:14px 20px;border-bottom:1px solid #e4e4e7"><span style="font-size:14px;font-weight:600">Key dates</span><span class="mono muted" style="font-size:12px">12 lectures · 6 units</span></div>' +
       '<div class="dates"><button class="reset" data-act="lec:6"><span class="k">Mid-Term</span><span class="big">Lecture 06</span><span class="k" style="font-weight:400">20 marks · lectures 1 to 5</span></button>' +
       '<button class="reset" data-act="lec:11"><span class="k">Team project & viva</span><span class="big">Lecture 11</span><span class="k" style="font-weight:400">20 marks</span></button>' +
@@ -300,7 +299,7 @@
       return '<div class="card cn-i"><span class="cn-d">' + c.day + '</span><span class="cn-b"><b>' + DAYFULL[c.day] + '</b><span>' + clock(hm(c.start)) + ' – ' + clock(hm(c.end)) + '</span></span>' + (c.room ? '<span class="cn-r">Room ' + esc(c.room) + '</span>' : '') + '</div>';
     }).join('');
   }
-  var BOOKS = [['C Programming: A Modern Approach', 'K. N. King · 2nd edition · main text'], ['Programming in ANSI C', 'E. Balagurusamy · 5th edition or later', 'https://drive.google.com/file/d/1u0pgbXTC7BGAHU0Z-ncumaTCAC964hsq/view?usp=sharing'], ['The C Programming Language', 'B. W. Kernighan and D. M. Ritchie · 2nd edition'], ['Teach Yourself C', 'Herbert Schildt'], ["Beej's Guide to C Programming", 'Brian Hall · free online', 'https://beej.us/guide/bgc/']];
+  var BOOKS = [['C Programming: A Modern Approach', 'K. N. King · 2nd edition · main text'], ['Programming in ANSI C', 'E. Balagurusamy · 5th edition or later', 'https://drive.google.com/file/d/1u0pgbXTC7BGAHU0Z-ncumaTCAC964hsq/view?usp=sharing'], ['The C Programming Language', 'B. W. Kernighan and D. M. Ritchie · 2nd edition'], ["Beej's Guide to C Programming", 'Brian Hall · free online', 'https://beej.us/guide/bgc/']];
   function assessTiles() {
     var segs = PARTS.map(function (p, i) { return '<i title="' + esc(p[0]) + ' · ' + p[1] + '" style="flex:' + p[1] + ';background:' + SHADES[i] + '"></i>'; }).join('');
     var tiles = PARTS.map(function (p, i) {
@@ -639,7 +638,7 @@
         '<span class="row wrap g6" style="min-width:0">' + (papers.length ? papers.map(function (p) { return '<a class="pchip" href="' + esc(p[1]) + '" title="' + esc(p[0]) + '">' + esc(p[0]) + '</a>'; }).join('') : '<span class="dash">—</span>') + '</span></div>';
     }).join('');
     return '<div class="stack g32"><div class="between wrap" style="align-items:flex-end;gap:16px"><div class="stack g8"><h1 class="h1">Materials</h1><p class="sub">Course files, tools and links, plus slides, notes and readings for every lecture.</p></div><span class="pill-count">' + (posted ? posted + ' files posted' : 'Nothing posted yet') + '</span></div>' +
-      '<section class="stack g16"><h2 class="h2">Course files</h2><div class="mats wrapt">' + resCards(pick(['Problem sets', 'Code', 'Super Simple C', 'Programming in ANSI C', 'Teach Yourself C', 'Practice repository template'])) + '</div></section>' +
+      '<section class="stack g16"><h2 class="h2">Course files</h2><div class="mats wrapt">' + resCards(pick(['Problem sets', 'Code', 'Super Simple C', 'Programming in ANSI C', 'Practice repository template'])) + '</div></section>' +
       '<section class="stack g16"><h2 class="h2">Tools &amp; references</h2><div class="mats wrapt">' + resCards(pick(['GCC compiler', 'Code::Blocks', 'Online C compiler', 'C reference', 'CC Studio'])) + '</div></section>' +
       '<section class="stack g16"><h2 class="h2">Lecture materials</h2><div class="card sx"><div class="tbl"><div class="thead cols-mat"><span>#</span><span>Topic</span><span>Slides</span><span>Notes</span><span>Readings</span></div>' + rows + '</div></div></section></div>';
   }

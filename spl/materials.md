@@ -15,7 +15,6 @@ Course files, tools and links, plus slides, notes and readings for every lecture
 - [Code](code/): example programs, one folder per lecture
 - [Super Simple C](https://docs.google.com/presentation/d/1cxrnU-0y0p0pd4w1PfB-6gL7NcBBKg1Q/edit?usp=drive_link): slide deck introducing C programming
 - [Programming in ANSI C](https://drive.google.com/file/d/1u0pgbXTC7BGAHU0Z-ncumaTCAC964hsq/view?usp=sharing): E. Balagurusamy, 5th edition or later
-- *Teach Yourself C*: Herbert Schildt
 - *C Programming: A Modern Approach*: K. N. King, 2nd edition (main text)
 - *The C Programming Language*: B. W. Kernighan and D. M. Ritchie, 2nd edition
 - [Beej's Guide to C Programming](https://beej.us/guide/bgc/): free online book
