@@ -22,6 +22,6 @@ description: The 12 lectures of the course, with topics and deadlines.
 | 09 | Pointer | Pointer declaration, address and dereference operators | |
 | 10 | Pointer | Pointers with arrays, strings and functions | Class Test 03 |
 | 11 | Project | Team project: a modular program using structures and functions, file | Team project |
-| 12 | **Final Exam** | Covers lectures 7 to 11 | **Final exam** |
+| 12 | **Final Exam** | Covers lectures 1 to 10 | **Final exam** |
 
 See the [syllabus](syllabus.md) for marks and course outcomes.

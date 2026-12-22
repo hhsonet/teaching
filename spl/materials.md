@@ -24,7 +24,7 @@ Course files, tools and links, plus slides, notes and readings for every lecture
 - [Code::Blocks](https://www.codeblocks.org/downloads/binaries/): free C IDE, download the installer with GCC (mingw-setup)
 - [Online C compiler](https://www.onlinegdb.com/online_c_compiler): run code in the browser, no setup
 - [C reference](https://en.cppreference.com/w/c): language and library reference
-- [CC Studio](https://cc.hhsonet.com): class tests, exams and practice problems
+- [CC Studio](https://cc.hhsonet.com): online C IDE for practice, Class Tests and exams
 
 ## Lecture materials
 

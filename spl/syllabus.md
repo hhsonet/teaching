@@ -46,18 +46,18 @@ Learn to write clear, modular C programs. In weekly lab sessions you practise fu
 | 9 | Pointer | Pointer declaration, address and dereference operators | CO1, CO3 |
 | 10 | Pointer | Pointers with arrays, strings and functions. **Class Test 03** | CO1, CO3 |
 | 11 | Project | Team project: a modular program using structures, functions and files | CO3, CO4 |
-| 12 | **Final Exam** | Covers lectures 7 to 11 | CO2, CO3 |
+| 12 | **Final Exam** | Covers lectures 1 to 10 | CO2, CO3 |
 
 ## Assessment
 
 | Assessment type | Marks | Details |
 |---|---|---|
 | Attendance | 5 | Full marks for attending 10 or more of the 12 lectures; 2 absences ignored |
-| Assignment | 10 | 10 progress logs in your GitHub practice repository, 1 mark each |
+| Assignment | 10 | 10 one-page progress logs submitted online, backed by your GitHub practice repository, 1 mark each |
 | Project & Viva | 20 | Team project with an individual viva (CO3, CO4) |
 | Class performance | 25 | Base score from the class tests (best 2 of 3), plus bonus for active participation |
 | Mid-Term Exam | 20 | Covers lectures 1 to 5 |
-| Final exam | 20 | Covers lectures 7 to 11 |
+| Final Exam | 20 | Covers lectures 1 to 10 |
 | **Total** | **100** | |
 
 - **Class performance:** calculated from the best 2 of the 3 class tests as the base. Additional marks may be awarded for active participation in class activities.
@@ -69,7 +69,7 @@ Keep a personal GitHub repository as your programming practice portfolio, create
 
 - Fill in your name, student ID, section and trimester in the README, and write your learning goal.
 - After each lecture (except the Mid-Term and Final Exams), push that week's exercises and solutions, the errors you met and how you fixed them, and a short reflection, and update `PROGRESS.md`.
-- Push regularly, not all at once at the end: each log is worth 1 mark and is checked from the commit history.
+- After each lecture, also submit a **one-page progress log** online: what you practised, the problems you faced and how you solved them, with a link to your latest commit. Submission link: to be announced. Push regularly, not all at once at the end; each log is worth 1 mark.
 - For extra practice, solve problems on [CC Studio](https://cc.hhsonet.com) and add your solutions to the repository.
 
 ## Grading scale
@@ -106,8 +106,8 @@ Keep a personal GitHub repository as your programming practice portfolio, create
 | GCC | C compiler used to build and run programs. |
 | Code editor or IDE | Write code, for example VS Code or Code::Blocks. |
 | Terminal | Compile and run programs from the command line. |
-| GitHub | Hosts your practice repository for the progress logs. |
-| CC Studio | Online platform for class tests and exams, also open for practice ([cc.hhsonet.com](https://cc.hhsonet.com)). |
+| GitHub | Hosts your practice repository, where code for every progress log is pushed. |
+| CC Studio | Online IDE to write, compile and run C programs in class and for practice, and the platform for Class Tests and the Mid-Term and Final Exams ([cc.hhsonet.com](https://cc.hhsonet.com)). |
 
 ## Reference books
 

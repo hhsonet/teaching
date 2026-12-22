@@ -50,11 +50,11 @@
   var UNIT_OF = { Basics: 0, 'Function & Loop': 1, Array: 2, String: 3, Structure: 4, Pointer: 5 };
   var PARTS = [
     ['Attendance', 5, 'Full marks for attending 10 or more of the 12 lectures; 2 absences ignored', ['There are 12 lectures in total', 'Full marks for attending 10 or more lectures', '2 absences are ignored']],
-    ['Assignment', 10, '10 progress logs in your GitHub practice repository, 1 mark each', ['One progress log for each lecture except the Mid-Term and Final Exams', 'Kept in your own GitHub practice repository, made from the course template', 'Push regularly: each log is checked from the commit history', '1 mark for each log']],
+    ['Assignment', 10, '10 one-page progress logs submitted online, backed by your GitHub practice repository, 1 mark each', ['One progress log for each lecture except the Mid-Term and Final Exams', 'Kept in your own GitHub practice repository, made from the course template', 'Submit a one-page log online after each lecture, with a link to your latest commit', '1 mark for each log']],
     ['Project & Viva', 20, 'Team project with an individual viva (CO3, CO4)', ['Teams of 3 students build a C program that solves a real-world scenario', 'The project uses structures, functions and file handling together', 'Team project in lecture 11', 'Viva: each member explains their own component']],
     ['Class Performance', 25, 'Base score from the class tests (best 2 of 3), plus bonus for active participation', ['The base score is the best 2 of the 3 class tests (Class Test 01, 02 and 03)', 'Additional marks may be awarded for active participation in class activities']],
     ['Mid-Term Exam', 20, 'Covers lectures 1 to 5', ['Lecture 6', 'Covers lectures 1 to 5']],
-    ['Final Exam', 20, 'Covers lectures 7 to 11', ['Lecture 12', 'Covers lectures 7 to 11']]
+    ['Final Exam', 20, 'Covers lectures 1 to 10', ['Lecture 12', 'Covers lectures 1 to 10']]
   ];
   var WHEN = ['Every lecture', 'Each lecture', 'L11', 'L03 · L08 · L10', 'L06', 'L12'];
   var TL = { topic: 'Lecture', due: 'Due', review: 'Review', project: 'Project', survey: 'Survey', exam: 'Exam', ct: 'Class test', log: 'Class log', admin: 'Overview' };
@@ -66,7 +66,7 @@
     'Class Test 02': 'Counts toward class performance (best 2 of 3 tests).',
     'Class Test 03': 'Counts toward class performance (best 2 of 3 tests).',
     'Team project': 'Teams of 3 build a modular C program using structures, functions and file handling. 20 marks with the viva.',
-    'Final exam': '20 marks. Covers lectures 7 to 11.'
+    'Final exam': '20 marks. Covers lectures 1 to 10.'
   };
   var DETAILS = {
     1: 'Review of ICS: input and output, variables, operators, selection statements, loop',
@@ -80,7 +80,7 @@
     9: 'Pointer declaration, address and dereference operators',
     10: 'Pointers with arrays, strings and functions. Class Test 03',
     11: 'Team project: a modular program using structures, functions and files',
-    12: 'Covers lectures 7 to 11'
+    12: 'Covers lectures 1 to 10'
   };
   // Per-lecture materials. Paste links here: slides (PDF / Google Slides), notes, and papers [title, url].
   var MATERIALS = {
@@ -205,7 +205,7 @@
     ['WEB', 'Code::Blocks', 'Free C IDE, download the installer with GCC (mingw-setup)', 'https://www.codeblocks.org/downloads/binaries/'],
     ['WEB', 'Online C compiler', 'Run code in the browser, no setup', 'https://www.onlinegdb.com/online_c_compiler'],
     ['GIT', 'Practice repository template', 'Create your own progress-log repository from this template', 'https://github.com/hhsonet/teaching-spl-programming-practice-template'],
-    ['WEB', 'CC Studio', 'Class tests, exams and practice problems', 'https://cc.hhsonet.com']
+    ['WEB', 'CC Studio', 'Online C IDE for practice, Class Tests and exams', 'https://cc.hhsonet.com']
   ];
   function resCards(list) {
     return list.map(function (r) {
@@ -272,7 +272,7 @@
       '<div class="card hid"><div class="between" style="padding:14px 20px;border-bottom:1px solid #e4e4e7"><span style="font-size:14px;font-weight:600">Key dates</span><span class="mono muted" style="font-size:12px">12 lectures · 6 units</span></div>' +
       '<div class="dates"><button class="reset" data-act="lec:6"><span class="k">Mid-Term</span><span class="big">Lecture 06</span><span class="k" style="font-weight:400">20 marks · lectures 1 to 5</span></button>' +
       '<button class="reset" data-act="lec:11"><span class="k">Team project & viva</span><span class="big">Lecture 11</span><span class="k" style="font-weight:400">20 marks</span></button>' +
-      '<button class="reset" data-act="lec:12"><span class="k">Final</span><span class="big">Lecture 12</span><span class="k" style="font-weight:400">20 marks · lectures 7 to 11</span></button></div></div>' +
+      '<button class="reset" data-act="lec:12"><span class="k">Final</span><span class="big">Lecture 12</span><span class="k" style="font-weight:400">20 marks · lectures 1 to 10</span></button></div></div>' +
       '</section>' +
 
       '<div class="grid2 w"><section class="stack g16" style="min-width:0"><div class="between" style="align-items:baseline"><h2 class="h2">Upcoming lectures</h2><button class="reset link-more" data-act="go:lectures">All 12 →</button></div><div class="card tl-card"><div class="tl">' + upcoming + '</div></div></section>' +
@@ -293,7 +293,7 @@
   ];
   // Course outcomes covered by each lecture, in lecture order. Check against the course outcome mapping.
   var LEC_CO = [['CO1', 'CO2'], ['CO1', 'CO2'], ['CO2', 'CO3'], ['CO2', 'CO3'], ['CO1', 'CO2'], ['CO1', 'CO2'], ['CO3'], ['CO3'], ['CO1', 'CO3'], ['CO1', 'CO3'], ['CO3', 'CO4'], ['CO2', 'CO3']];
-  var TOOLS = [['GCC', 'C compiler used to build and run programs.'], ['Code editor or IDE', 'Write code, for example VS Code or Code::Blocks.'], ['Terminal', 'Compile and run programs from the command line.'], ['GitHub', 'Hosts your practice repository for the progress logs.'], ['CC Studio', 'Online platform for class tests and exams, also open for practice (cc.hhsonet.com).']];
+  var TOOLS = [['GCC', 'C compiler used to build and run programs.'], ['Code editor or IDE', 'Write code, for example VS Code or Code::Blocks.'], ['Terminal', 'Compile and run programs from the command line.'], ['GitHub', 'Hosts your practice repository, where code for every progress log is pushed.'], ['CC Studio', 'Online IDE to write, compile and run C programs in class and for practice, and the platform for Class Tests and the Mid-Term and Final Exams (cc.hhsonet.com).']];
   var DAYFULL = { Sat: 'Saturday', Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday' };
   function counselRows() {
     return COUNSELING.filter(function (c) { return c.kind !== 'class'; }).map(function (c) {
@@ -319,7 +319,7 @@
       sec('Course outcomes', '<div class="co-hint">' + COS.map(function (c) { return '<div><b>' + c[0] + '</b><span>' + esc(c[1]) + '</span></div>'; }).join('') + '</div>') +
       sec('Course plan', lecTable(true)) +
       sec('Assessment &amp; Evaluation Details', assessTiles()) +
-      sec('Practice repository', '<div class="card ta-wrap" style="padding:16px 20px"><p class="c-dt" style="margin:0 0 8px">Keep a personal GitHub repository as your programming practice portfolio, created from the <a href="https://github.com/hhsonet/teaching-spl-programming-practice-template" target="_blank" rel="noopener">course template ↗</a>. It holds your 10 progress logs (Assignment, 10 marks).</p><ul class="c-dt" style="margin:0;padding-left:1.2em"><li>Fill in your name, student ID, section and trimester in the README, and write your learning goal.</li><li>After each lecture (except the Mid-Term and Final Exams), push that week\'s exercises and solutions, the errors you met and how you fixed them, and a short reflection, and update PROGRESS.md.</li><li>Push regularly, not all at once at the end: each log is worth 1 mark and is checked from the commit history.</li><li>For extra practice, solve problems on <a href="https://cc.hhsonet.com" target="_blank" rel="noopener">CC Studio ↗</a> and add your solutions to the repository.</li></ul></div>') +
+      sec('Practice repository', '<div class="card ta-wrap" style="padding:16px 20px"><p class="c-dt" style="margin:0 0 8px">Keep a personal GitHub repository as your programming practice portfolio, created from the <a href="https://github.com/hhsonet/teaching-spl-programming-practice-template" target="_blank" rel="noopener">course template ↗</a>. It holds your 10 progress logs (Assignment, 10 marks).</p><ul class="c-dt" style="margin:0;padding-left:1.2em"><li>Fill in your name, student ID, section and trimester in the README, and write your learning goal.</li><li>After each lecture (except the Mid-Term and Final Exams), push that week\'s exercises and solutions, the errors you met and how you fixed them, and a short reflection, and update PROGRESS.md.</li><li>After each lecture, also submit a <b>one-page progress log</b> online: what you practised, the problems you faced and how you solved them, with a link to your latest commit. Submission link: to be announced. Push regularly, not all at once at the end; each log is worth 1 mark.</li><li>For extra practice, solve problems on <a href="https://cc.hhsonet.com" target="_blank" rel="noopener">CC Studio ↗</a> and add your solutions to the repository.</li></ul></div>') +
       sec('Grading scale', '<div class="card gs">' + GRADES.map(function (g) { return '<div class="gs-i' + (g[1] === 'F' ? ' f' : '') + (['A', 'A-'].indexOf(g[1]) > -1 ? ' gold' : ['B+', 'B'].indexOf(g[1]) > -1 ? ' hi' : ['B-', 'C+', 'C'].indexOf(g[1]) > -1 ? ' yel' : '') + '"><b>' + g[1] + '</b><span class="gs-p">' + g[2] + '</span><span class="gs-r">' + g[0].replace(' to ', '–') + '</span></div>'; }).join('') + '</div>') +
       sec('Policies', tbl('<th>Policy</th><th>Details</th>', POLICIES.map(function (p) { return '<tr><td class="c-ty">' + esc(p[0]) + '</td><td class="c-dt">' + esc(p[1]) + '</td></tr>'; }).join(''))) +
       sec('Tools', tbl('<th>Tool</th><th>Use</th>', TOOLS.map(function (t) { return '<tr><td class="c-ty">' + esc(t[0]) + '</td><td class="c-dt">' + esc(t[1]) + '</td></tr>'; }).join(''))) +
