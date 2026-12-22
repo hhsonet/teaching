@@ -37,7 +37,7 @@ Nothing is posted yet. Links appear here as each lecture is published.
 | 03 | Array | | | |
 | 04 | String | | | |
 | 05 | Review | | | |
-| 06 | Midterm Exam | | | |
+| 06 | Mid-Term Exam | | | |
 | 07 | Structure | | | |
 | 08 | Structure | | | |
 | 09 | Pointer | | | |

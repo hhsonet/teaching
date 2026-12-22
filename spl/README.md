@@ -17,7 +17,7 @@ Learn to write clear, modular C programs. In weekly lab sessions you practise fu
 
 ## Assessment
 
-Attendance 5, assignment 10, project and viva 20, class performance 25, mid-term exam 20, final exam 20. Total 100.
+Attendance 5, assignment 10, project and viva 20, class performance 25, Mid-Term Exam 20, Final Exam 20. Total 100.
 
 ## Local preview
 

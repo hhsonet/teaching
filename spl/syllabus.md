@@ -40,7 +40,7 @@ Learn to write clear, modular C programs. In weekly lab sessions you practise fu
 | 3 | Array | One- and two-dimensional arrays; passing arrays to functions. **Class Test 01** (lectures 1 and 2) | CO2, CO3 |
 | 4 | String | Character arrays; string library functions such as strlen, strcpy and strcmp | CO2, CO3 |
 | 5 | Review | Practice problems from lectures 1 to 4 | CO1, CO2 |
-| 6 | **Midterm Exam** | **Covers lectures 1 to 5** | CO1, CO2 |
+| 6 | **Mid-Term Exam** | **Covers lectures 1 to 5** | CO1, CO2 |
 | 7 | Structure | Declaring structures, accessing members, arrays of structures | CO3 |
 | 8 | Structure | Passing structures to functions; nested structures. **Class Test 02** | CO3 |
 | 9 | Pointer | Pointer declaration, address and dereference operators | CO1, CO3 |
@@ -56,7 +56,7 @@ Learn to write clear, modular C programs. In weekly lab sessions you practise fu
 | Assignment | 10 | 10 progress logs in your GitHub practice repository, 1 mark each |
 | Project & Viva | 20 | Team project with an individual viva (CO3, CO4) |
 | Class performance | 25 | Base score from the class tests (best 2 of 3), plus bonus for active participation |
-| Mid-term exam | 20 | Covers lectures 1 to 5 |
+| Mid-Term Exam | 20 | Covers lectures 1 to 5 |
 | Final exam | 20 | Covers lectures 7 to 11 |
 | **Total** | **100** | |
 
@@ -68,7 +68,7 @@ Learn to write clear, modular C programs. In weekly lab sessions you practise fu
 Keep a personal GitHub repository as your programming practice portfolio, created from the [course template](https://github.com/hhsonet/teaching-spl-programming-practice-template). It holds your 10 progress logs (Assignment, 10 marks).
 
 - Fill in your name, student ID, section and trimester in the README, and write your learning goal.
-- After each lecture (except the midterm and final), push that week's exercises and solutions, the errors you met and how you fixed them, and a short reflection, and update `PROGRESS.md`.
+- After each lecture (except the Mid-Term and Final Exams), push that week's exercises and solutions, the errors you met and how you fixed them, and a short reflection, and update `PROGRESS.md`.
 - Push regularly, not all at once at the end: each log is worth 1 mark and is checked from the commit history.
 - For extra practice, solve problems on [CC Studio](https://cc.hhsonet.com) and add your solutions to the repository.
 

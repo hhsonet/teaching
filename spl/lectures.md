@@ -16,7 +16,7 @@ description: The 12 lectures of the course, with topics and deadlines.
 | 03 | Array | One- and two-dimensional arrays; passing arrays to functions | Class Test 01 (lectures 1 and 2) |
 | 04 | String | Character arrays; string library functions such as strlen, strcpy and strcmp | |
 | 05 | Review | Practice problems from lectures 1 to 4 | |
-| 06 | **Midterm Exam** | Covers lectures 1 to 5 | **Midterm exam** |
+| 06 | **Mid-Term Exam** | Covers lectures 1 to 5 | **Mid-Term Exam** |
 | 07 | Structure | Declaring structures, accessing members, arrays of structures | |
 | 08 | Structure | Passing structures to functions; nested structures | Class Test 02 |
 | 09 | Pointer | Pointer declaration, address and dereference operators | |

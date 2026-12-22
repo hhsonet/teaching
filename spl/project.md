@@ -13,7 +13,7 @@ Teams of three students design and build a C program that addresses a practical,
 
 - **Team size:** three students per team. Submit one set of files listing all three names.
 - **Scenario:** a practical problem that involves records to be stored, searched and updated.
-- **Schedule:** team formation and scenario approval by lecture 5, before the midterm. Design in lecture 10. Implementation, submission and demonstration in lecture 11.
+- **Schedule:** team formation and scenario approval by lecture 5, before the Mid-Term Exam. Design in lecture 10. Implementation, submission and demonstration in lecture 11.
 
 ## Scenario options
 

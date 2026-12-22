@@ -38,7 +38,7 @@
     ['Array', [['Class Test 01', 'ct']]],
     ['String', []],
     ['Review', [['Practice problems, lectures 1 to 4', 'review']]],
-    ['Midterm Exam', [['Midterm exam', 'exam']]],
+    ['Mid-Term Exam', [['Mid-Term Exam', 'exam']]],
     ['Structure', []],
     ['Structure', [['Class Test 02', 'ct']]],
     ['Pointer', []],
@@ -50,7 +50,7 @@
   var UNIT_OF = { Basics: 0, 'Function & Loop': 1, Array: 2, String: 3, Structure: 4, Pointer: 5 };
   var PARTS = [
     ['Attendance', 5, 'Full marks for attending 10 or more of the 12 lectures; 2 absences ignored', ['There are 12 lectures in total', 'Full marks for attending 10 or more lectures', '2 absences are ignored']],
-    ['Assignment', 10, '10 progress logs in your GitHub practice repository, 1 mark each', ['One progress log for each lecture except the midterm and final', 'Kept in your own GitHub practice repository, made from the course template', 'Push regularly: each log is checked from the commit history', '1 mark for each log']],
+    ['Assignment', 10, '10 progress logs in your GitHub practice repository, 1 mark each', ['One progress log for each lecture except the Mid-Term and Final Exams', 'Kept in your own GitHub practice repository, made from the course template', 'Push regularly: each log is checked from the commit history', '1 mark for each log']],
     ['Project & Viva', 20, 'Team project with an individual viva (CO3, CO4)', ['Teams of 3 students build a C program that solves a real-world scenario', 'The project uses structures, functions and file handling together', 'Team project in lecture 11', 'Viva: each member explains their own component']],
     ['Class Performance', 25, 'Base score from the class tests (best 2 of 3), plus bonus for active participation', ['The base score is the best 2 of the 3 class tests (Class Test 01, 02 and 03)', 'Additional marks may be awarded for active participation in class activities']],
     ['Mid-Term Exam', 20, 'Covers lectures 1 to 5', ['Lecture 6', 'Covers lectures 1 to 5']],
@@ -62,7 +62,7 @@
     'Review of ICS': 'Input and output, variables, operators, selection statements and loops from Introduction to Computer Systems.',
     'Class Test 01': 'Covers lectures 1 and 2. Counts toward class performance (best 2 of 3 tests).',
     'Practice problems, lectures 1 to 4': 'Practice problems from lectures 1 to 4.',
-    'Midterm exam': '20 marks. Covers lectures 1 to 5.',
+    'Mid-Term Exam': '20 marks. Covers lectures 1 to 5.',
     'Class Test 02': 'Counts toward class performance (best 2 of 3 tests).',
     'Class Test 03': 'Counts toward class performance (best 2 of 3 tests).',
     'Team project': 'Teams of 3 build a modular C program using structures, functions and file handling. 20 marks with the viva.',
@@ -262,7 +262,7 @@
       '<div class="hero-stats"><div><span class="k">Progress</span><span class="big">' + pad(c) + '<span class="of"> / 12</span></span><span class="bar"><i style="width:' + (c / 12 * 100) + '%"></i></span></div>' +
       '<div><span class="k">This week</span><span class="big">' + h[0] + '</span><span class="k" style="font-weight:400">' + curUnit + (classDates(c) ? ' · ' + classDates(c) : '') + '</span></div>' +
       '<div><span class="k">Next deadline</span><span class="big">Lecture ' + nd.n + '</span><span class="k" style="font-weight:400">' + esc(nd.label) + '</span></div>' +
-      '<div><span class="k">Assessment</span><span class="big">100<span class="of"> marks</span></span><span class="k" style="font-weight:400">6 parts · midterm L06 · final L12</span></div></div></section>' +
+      '<div><span class="k">Assessment</span><span class="big">100<span class="of"> marks</span></span><span class="k" style="font-weight:400">6 parts · Mid-Term L06 · final L12</span></div></div></section>' +
 
       '<section class="stack g16"><h2 class="h2">General information</h2><div class="grid2">' +
       '<div class="card person-card"><span class="k">Course teacher</span><div class="row" style="gap:14px"><span class="av hhs" style="width:44px;height:44px;font-size:14px">HHS</span><span class="stack g3" style="min-width:0"><span style="font-size:15px;font-weight:600;line-height:1.3;text-wrap:pretty">Hamudi Hasan Sonet</span><span class="muted" style="font-size:13px;line-height:1.4">Senior Programmer, United International University</span></span></div>' +
@@ -270,7 +270,7 @@
       '<div class="card person-card"><span class="k">Reference books</span><div class="stack g12"><div class="row" style="gap:14px"><span class="book">C</span><span class="stack g3" style="min-width:0"><span style="font-size:15px;font-weight:600;line-height:1.3"><a class="noul" style="color:inherit" href="https://drive.google.com/file/d/1u0pgbXTC7BGAHU0Z-ncumaTCAC964hsq/view?usp=sharing" target="_blank" rel="noopener">Programming in ANSI C ↗</a></span><span class="muted" style="font-size:13px">E. Balagurusamy · 5th edition or later</span></span></div>' +
       '<div class="row" style="gap:14px"><span class="book" style="background:#3f3f46">C</span><span class="stack g3" style="min-width:0"><span style="font-size:15px;font-weight:600;line-height:1.3">Teach Yourself C</span><span class="muted" style="font-size:13px">Herbert Schildt</span></span></div></div></div></div>' +
       '<div class="card hid"><div class="between" style="padding:14px 20px;border-bottom:1px solid #e4e4e7"><span style="font-size:14px;font-weight:600">Key dates</span><span class="mono muted" style="font-size:12px">12 lectures · 6 units</span></div>' +
-      '<div class="dates"><button class="reset" data-act="lec:6"><span class="k">Midterm</span><span class="big">Lecture 06</span><span class="k" style="font-weight:400">20 marks · lectures 1 to 5</span></button>' +
+      '<div class="dates"><button class="reset" data-act="lec:6"><span class="k">Mid-Term</span><span class="big">Lecture 06</span><span class="k" style="font-weight:400">20 marks · lectures 1 to 5</span></button>' +
       '<button class="reset" data-act="lec:11"><span class="k">Team project & viva</span><span class="big">Lecture 11</span><span class="k" style="font-weight:400">20 marks</span></button>' +
       '<button class="reset" data-act="lec:12"><span class="k">Final</span><span class="big">Lecture 12</span><span class="k" style="font-weight:400">20 marks · lectures 7 to 11</span></button></div></div>' +
       '</section>' +
@@ -319,7 +319,7 @@
       sec('Course outcomes', '<div class="co-hint">' + COS.map(function (c) { return '<div><b>' + c[0] + '</b><span>' + esc(c[1]) + '</span></div>'; }).join('') + '</div>') +
       sec('Course plan', lecTable(true)) +
       sec('Assessment &amp; Evaluation Details', assessTiles()) +
-      sec('Practice repository', '<div class="card ta-wrap" style="padding:16px 20px"><p class="c-dt" style="margin:0 0 8px">Keep a personal GitHub repository as your programming practice portfolio, created from the <a href="https://github.com/hhsonet/teaching-spl-programming-practice-template" target="_blank" rel="noopener">course template ↗</a>. It holds your 10 progress logs (Assignment, 10 marks).</p><ul class="c-dt" style="margin:0;padding-left:1.2em"><li>Fill in your name, student ID, section and trimester in the README, and write your learning goal.</li><li>After each lecture (except the midterm and final), push that week\'s exercises and solutions, the errors you met and how you fixed them, and a short reflection, and update PROGRESS.md.</li><li>Push regularly, not all at once at the end: each log is worth 1 mark and is checked from the commit history.</li><li>For extra practice, solve problems on <a href="https://cc.hhsonet.com" target="_blank" rel="noopener">CC Studio ↗</a> and add your solutions to the repository.</li></ul></div>') +
+      sec('Practice repository', '<div class="card ta-wrap" style="padding:16px 20px"><p class="c-dt" style="margin:0 0 8px">Keep a personal GitHub repository as your programming practice portfolio, created from the <a href="https://github.com/hhsonet/teaching-spl-programming-practice-template" target="_blank" rel="noopener">course template ↗</a>. It holds your 10 progress logs (Assignment, 10 marks).</p><ul class="c-dt" style="margin:0;padding-left:1.2em"><li>Fill in your name, student ID, section and trimester in the README, and write your learning goal.</li><li>After each lecture (except the Mid-Term and Final Exams), push that week\'s exercises and solutions, the errors you met and how you fixed them, and a short reflection, and update PROGRESS.md.</li><li>Push regularly, not all at once at the end: each log is worth 1 mark and is checked from the commit history.</li><li>For extra practice, solve problems on <a href="https://cc.hhsonet.com" target="_blank" rel="noopener">CC Studio ↗</a> and add your solutions to the repository.</li></ul></div>') +
       sec('Grading scale', '<div class="card gs">' + GRADES.map(function (g) { return '<div class="gs-i' + (g[1] === 'F' ? ' f' : '') + (['A', 'A-'].indexOf(g[1]) > -1 ? ' gold' : ['B+', 'B'].indexOf(g[1]) > -1 ? ' hi' : ['B-', 'C+', 'C'].indexOf(g[1]) > -1 ? ' yel' : '') + '"><b>' + g[1] + '</b><span class="gs-p">' + g[2] + '</span><span class="gs-r">' + g[0].replace(' to ', '–') + '</span></div>'; }).join('') + '</div>') +
       sec('Policies', tbl('<th>Policy</th><th>Details</th>', POLICIES.map(function (p) { return '<tr><td class="c-ty">' + esc(p[0]) + '</td><td class="c-dt">' + esc(p[1]) + '</td></tr>'; }).join(''))) +
       sec('Tools', tbl('<th>Tool</th><th>Use</th>', TOOLS.map(function (t) { return '<tr><td class="c-ty">' + esc(t[0]) + '</td><td class="c-dt">' + esc(t[1]) + '</td></tr>'; }).join(''))) +
@@ -690,7 +690,7 @@
     facts: [
       ['Team size', 'Three students per team. Submit one set of files listing all three names.'],
       ['Scenario', 'A practical problem that involves records to be stored, searched and updated.'],
-      ['Schedule', 'Team formation and scenario approval by lecture 5, before the midterm. Design in lecture 10. Implementation, submission and demonstration in lecture 11.']
+      ['Schedule', 'Team formation and scenario approval by lecture 5, before the Mid-Term Exam. Design in lecture 10. Implementation, submission and demonstration in lecture 11.']
     ],
     scenarios: [
       ['Hostel room allocation', 'Rooms, residents, bed assignments and vacancy reports, with allocations saved to a file'],
