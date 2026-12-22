@@ -7,7 +7,7 @@ description: Course topics, class materials and grading.
 
 # CSE 1112: Structured Programming Language Laboratory
 
-Learn to write clear, modular C programs. Over 12 lab sessions you practise functions, loops, arrays, strings, structures and pointers, and apply them in a team project.
+Learn to write clear, modular C programs. In weekly lab sessions you practise functions, loops, arrays, strings, structures and pointers, and apply them in a team project.
 
 ## Counseling hours
 
