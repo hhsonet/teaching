@@ -7,7 +7,7 @@ description: Course topics, class materials and grading.
 
 # CSE 1112: Structured Programming Language Laboratory
 
-A 12-session, hands-on lab in C. Starting from functions and loops, you work through arrays, strings, structures and pointers, then bring it all together in a team project.
+Learn to write clear, modular C programs. Over 12 lab sessions you practise functions, loops, arrays, strings, structures and pointers, and apply them in a team project.
 
 ## Counseling hours
 

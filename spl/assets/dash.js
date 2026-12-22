@@ -257,7 +257,7 @@
     }).join('');
     return '<div class="stack g40">' +
       '<section class="hero">' + heroArt() + '<div class="hero-in"><span class="pill"><i></i>CSE 1112 · Dept. of CSE · United International University</span><h1>Structured Programming Language</h1>' +
-      '<p>A 12-session, hands-on lab in C. Starting from functions and loops, you work through arrays, strings, structures and pointers, then bring it all together in a team project.</p>' +
+      '<p>Learn to write clear, modular C programs. Over 12 lab sessions you practise functions, loops, arrays, strings, structures and pointers, and apply them in a team project.</p>' +
       '<div class="row wrap g8"><button class="reset btn btn-dark btn-lg" data-act="lec:' + c + '">Continue · Lecture ' + pad(c) + ' <span style="opacity:.6">→</span></button><button class="reset btn btn-out btn-lg" data-act="go:lectures">View schedule</button><a class="btn btn-out btn-lg noul" href="' + link('problem-sets') + '">Problem sets</a></div></div>' +
       '<div class="hero-stats"><div><span class="k">Progress</span><span class="big">' + pad(c) + '<span class="of"> / 12</span></span><span class="bar"><i style="width:' + (c / 12 * 100) + '%"></i></span></div>' +
       '<div><span class="k">This week</span><span class="big">' + h[0] + '</span><span class="k" style="font-weight:400">' + curUnit + (classDates(c) ? ' · ' + classDates(c) : '') + '</span></div>' +
@@ -313,7 +313,7 @@
     var books = BOOKS.map(function (b, i) { return '<tr><td class="c-n">' + (i + 1) + '</td><td class="c-ty">' + (b[2] ? '<a href="' + esc(b[2]) + '" target="_blank" rel="noopener">' + esc(b[0]) + ' ↗</a>' : esc(b[0])) + '</td><td class="c-dt">' + esc(b[1]) + '</td></tr>'; }).join('');
     var sec = function (title, body) { return '<section class="stack g16"><h2 class="h2">' + title + '</h2>' + body + '</section>'; };
     var tbl = function (head, body) { return '<div class="card ta-wrap"><table class="ev-table" style="min-width:420px"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>'; };
-    return '<div class="stack g32"><div class="stack g8"><span class="eyebrow">CSE 1112 · Fall 2026</span><h1 class="h1">Syllabus</h1><p class="lede">A 12-session, hands-on lab in C. Starting from functions and loops, you work through arrays, strings, structures and pointers, then bring it all together in a team project.</p></div>' +
+    return '<div class="stack g32"><div class="stack g8"><span class="eyebrow">CSE 1112 · Fall 2026</span><h1 class="h1">Syllabus</h1><p class="lede">Learn to write clear, modular C programs. Over 12 lab sessions you practise functions, loops, arrays, strings, structures and pointers, and apply them in a team project.</p></div>' +
       sec('Counseling hours', '<div class="cn-grid">' + counselRows() + '</div>') +
       sec('Prerequisites', tbl('<th>Course</th><th>Why it matters</th>', '<tr><td class="c-ty">Introduction to Computer Systems (ICS)</td><td class="c-dt">Lecture 1 builds on input and output, variables, operators, selection statements and loops from ICS.</td></tr>')) +
       sec('Course outcomes', '<div class="co-hint">' + COS.map(function (c) { return '<div><b>' + c[0] + '</b><span>' + esc(c[1]) + '</span></div>'; }).join('') + '</div>') +
