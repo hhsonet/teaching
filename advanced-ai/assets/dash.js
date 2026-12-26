@@ -122,6 +122,7 @@
   var MILESTONES = [[2, 'Project selection', 'Pick a project area grounded in class topics.'], [5, 'Define problem statement', 'What is the problem, and how will it be solved?'], [6, 'Finalize problem statement', 'Lock the problem statement before the midterm.'], [9, 'Progress review', 'Implementation check-in.'], [12, 'Final submission', 'Submit the project · 25 marks total.']];
   // Per-lecture materials. Paste links here: slides (PDF / Google Slides), notes, and papers [title, url].
   // Per-lecture files. book: [title, url, subtitle]; papers: [[title, url, subtitle], ...]
+  // slidesTitle, slidesInfo: optional title and subtitle for the slides card.
   // topicCode: false hides the topic's notebooks on that lecture (the Code card then says it will be available).
   // books: [[title, url, subtitle], ...] several book entries; book holds a single one.
   // codeLinks: [[title, url, subtitle], ...] plain links to example code, such as a Drive folder of notebooks.
@@ -155,7 +156,9 @@
       ]
     },
     5: {
-      slides: '', notes: '', topicCode: false,
+      slides: 'https://drive.google.com/file/d/1sZSBaMzqglu3v1iuBBgOJhgMwGB3Ml1c/view?usp=sharing',
+      slidesTitle: 'ViT class slides', slidesInfo: 'From Image Patches to Prediction · Google Drive',
+      notes: '', topicCode: false,
       books: [
         ['Understanding Deep Learning', 'https://udlbook.github.io/udlbook/', 'Chapter 12 · Transformers · section 12.10'],
         ['Understanding Deep Learning', 'https://udlbook.github.io/udlbook/', 'Chapter 18 · Diffusion models · sections 18.1 to 18.6']
@@ -480,7 +483,7 @@
     var posted = (m.slides ? 1 : 0) + (m.notes ? 1 : 0) + booksOf(m).length + papers.length + codeLinks.length + code.filter(function (c) { return c[3]; }).length;
     // Once anything is posted, only posted files are shown; until then, empty placeholders show what to expect.
     var mats = posted
-      ? (m.slides ? [mat('PPT', 'Slides', m.slides, 'Lecture ' + pad(n))] : []).concat(m.notes ? [mat('TXT', 'Class notes', m.notes, 'Lecture ' + pad(n))] : [])
+      ? (m.slides ? [mat('PPT', m.slidesTitle || 'Slides', m.slides, m.slidesInfo || 'Lecture ' + pad(n))] : []).concat(m.notes ? [mat('TXT', 'Class notes', m.notes, 'Lecture ' + pad(n))] : [])
           .concat(booksOf(m).map(function (b) { return mat('BOOK', b[0], b[1], b[2] || 'Book'); })).concat(papers)
       : [mat('PPT', 'Slides', '', ''), mat('TXT', 'Class notes', '', ''), mat('PDF', 'Papers', '', '')];
     return '<div class="stack g32"><div class="stack g12"><button class="reset back" data-act="go:lectures">← All lectures</button>' +
