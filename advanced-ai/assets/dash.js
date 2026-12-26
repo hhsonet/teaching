@@ -38,7 +38,7 @@
     ['GAN', [['Project selection', 'project']]],
     ['GAN', [['Survey on AI research from BD', 'survey']]],
     ['Attention', [['Due · GAN review', 'due']]],
-    ['Transformer', [['GAN review', 'review'], ['Define problem statement', 'project']]],
+    ['Vision Transformer + Diffusion', [['GAN review', 'review'], ['Define problem statement', 'project']]],
     ['Review', [['Due · Transformer', 'due'], ['Finalize problem statement', 'project'], ['Class log review', 'log']]],
     ['Midterm', [['Midterm exam', 'exam'], ['Due · BD survey', 'due']]],
     ['Diffusion', [['Transformer review', 'review'], ['BD survey presentation', 'survey']]],
@@ -49,8 +49,12 @@
     ['Review', [['Class log review', 'log']]],
     ['Final', [['Final exam', 'exam']]]
   ];
-  var TOPICS = [['GAN', 2, 5], ['Attention & Transformers', 4, 8], ['Diffusion & distillation', 8, 10], ['Retrieval-augmented generation', 9, 12], ['Large language models', 11, 12]];
-  var UNIT_OF = { GAN: 0, Attention: 1, Transformer: 1, Diffusion: 2, RAG: 3, 'LLM + RAG': 4 };
+  var TOPICS = [['GAN', 2, 5], ['Attention & Transformers', 4, 8], ['Diffusion & distillation', 5, 10], ['Retrieval-augmented generation', 9, 12], ['Large language models', 11, 12]];
+  // Lecture title to its TOPICS indexes; a lecture can span several units.
+  var UNITS_OF = { GAN: [0], Attention: [1], 'Vision Transformer + Diffusion': [1, 2], Diffusion: [2], RAG: [3], 'LLM + RAG': [4] };
+  function unitLabel(us) {
+    return (us.length > 1 ? 'Units ' : 'Unit ') + us.map(function (u) { return u + 1; }).join(' and ') + ' of 5 · ' + us.map(function (u) { return TOPICS[u][0]; }).join(', ');
+  }
   var PARTS = [
     ['Class log', 25, 'One entry per class', ['2 marks per class for 12 classes, plus 1 (2 × 12 + 1)', 'Record what you learned, what to do and what to ask', 'Reviewed in lectures 6 and 13']],
     ['Project', 25, 'Proposal 5 · Problem statement 10 · Implementation 10', ['Problem statement: what is the problem, and how will it be solved?', 'Ground it in 20–30 papers from venues like CVPR and EMNLP, 2025–2026', 'Based on class topics; prefer well-cited work or strong institutions', 'Ideas outside the syllabus are welcome', 'Selection L02 · Definition L05 · Final L06 · Progress L09 · Submit L12']],
@@ -92,6 +96,12 @@
         '15.6 StyleGAN'
       ]],
       ['Survey on AI research from BD', 'Find the researchers in Bangladesh doing the best AI work, what they work on and where they publish. Due on 17 December 2026.', 'survey', 'page:bd-top50']
+    ],
+    5: [
+      ['Vision Transformer', 'Readings on the course reading list.', 'topic', ''],
+      ['Diffusion', 'Readings on the course reading list.', 'topic', ''],
+      ['GAN review', '', 'review', ''],
+      ['Define problem statement', 'What is the problem, and how will it be solved? Worth 10 project marks.', 'project', '']
     ]
   };
   var DESC = {
@@ -143,6 +153,20 @@
         ['Attention & Transformers notebooks', 'https://drive.google.com/drive/folders/1Ow-yteuR-cTRpIUnlfBtZip5LmmSw6VE', 'Chapter 12 examples · Google Drive'],
         ['Diffusion notebooks', 'https://drive.google.com/drive/folders/1HjwTQ1eQn9npra9QReuvg6btOz9Iiiqz', 'Chapter 18 examples · Google Drive']
       ]
+    },
+    5: {
+      slides: '', notes: '', topicCode: false,
+      books: [
+        ['Understanding Deep Learning', 'https://udlbook.github.io/udlbook/', 'Chapter 12 · Transformers · section 12.10'],
+        ['Understanding Deep Learning', 'https://udlbook.github.io/udlbook/', 'Chapter 18 · Diffusion models · sections 18.1 to 18.6']
+      ],
+      papers: [
+        ['Vision Transformer (ViT) paper', 'https://arxiv.org/abs/2010.11929', 'An Image is Worth 16x16 Words · Dosovitskiy et al., 2021']
+      ],
+      codeLinks: [
+        ['Vision Transformer notebook', 'https://drive.google.com/file/d/1decE-l_H1W5F9-uGTh1n4jrP4slku04T/view?usp=sharing', 'Section 12.10.2 example · Google Drive'],
+        ['Diffusion notebooks', 'https://drive.google.com/drive/folders/1HjwTQ1eQn9npra9QReuvg6btOz9Iiiqz?usp=sharing', 'Chapter 18 examples · Google Drive']
+      ]
     }
   };
   var booksOf = function (m) { return (m.book ? [m.book] : []).concat(m.books || []); };
@@ -187,8 +211,8 @@
   }
   function codeChips(c) { return '<span class="row g6" style="min-width:0;max-width:100%">' + chip(nbUrl(c), c[3] ? esc(c[0]) : LOCK + 'Private', c[0]) + (c[2] ? chip(solUrl(c), (c[4] ? '' : LOCK) + 'Solution', 'Solution · ' + c[0], 'sol') : '') + '</span>'; }
   function codeFor(n) {
-    var u = UNIT_OF[L[n - 1][0]], m = MATERIALS[n] || {};
-    return (u !== undefined && m.topicCode !== false ? TOPIC_CODE[TOPICS[u][0]] || [] : []).concat(m.code || []);
+    var us = UNITS_OF[L[n - 1][0]] || [], m = MATERIALS[n] || {};
+    return (m.topicCode !== false ? us : []).reduce(function (all, u) { return all.concat(TOPIC_CODE[TOPICS[u][0]] || []); }, []).concat(m.code || []);
   }
   // Paper survey list. status: 'available' | 'taken'
   var SURVEY_PAPERS = [
@@ -281,7 +305,7 @@
     }).join('');
     var lecs = state.lecList ? L.map(function (l, i) {
       var n = i + 1;
-      return '<button class="reset lec-item' + (state.lec === n ? ' on' : '') + (n < CURRENT ? ' past' : '') + (n === CURRENT ? ' cur' : '') + '" data-act="lec:' + n + '"><span class="n">' + pad(n) + '</span><span class="h">' + l[0] + '</span><span class="dot"></span></button>';
+      return '<button class="reset lec-item' + (state.lec === n ? ' on' : '') + (n < CURRENT ? ' past' : '') + (n === CURRENT ? ' cur' : '') + '" data-act="lec:' + n + '"><span class="n">' + pad(n) + '</span><span class="h">' + l[0].replace('Vision Transformer', 'ViT') + '</span><span class="dot"></span></button>';
     }).join('') : '';
     var sub = function (k) { return '<button class="reset link-item' + (state.page === k ? ' on' : '') + '" data-act="go:' + k + '">' + PAGES[k][1] + '</button>'; };
     return '<aside class="side' + (state.drawer ? ' open' : '') + (state.sidebar ? '' : ' hidden') + '" id="side">' +
@@ -359,8 +383,8 @@
   }
 
   function home() {
-    var c = CURRENT, h = L[c - 1], u = UNIT_OF[h[0]];
-    var curUnit = u !== undefined ? 'Unit ' + (u + 1) + ' of 5 · ' + TOPICS[u][0] : c === 1 ? 'Course overview' : 'Review session';
+    var c = CURRENT, h = L[c - 1], us = UNITS_OF[h[0]];
+    var curUnit = us ? unitLabel(us) : c === 1 ? 'Course overview' : 'Review session';
     var deadlines = [];
     L.forEach(function (l, i) { l[1].forEach(function (it) { if ((it[1] === 'due' || it[1] === 'exam') && i + 1 >= c) deadlines.push({ t: it[0].replace('Due · ', ''), n: pad(i + 1), ex: it[1] === 'exam', due: it[1] === 'due' }); }); });
     var nd = deadlines[0] ? { n: deadlines[0].n, label: (deadlines[0].ex ? '' : 'Due · ') + deadlines[0].t } : { n: '—', label: 'No deadlines left' };
@@ -435,15 +459,15 @@
     return (files.length ? '<div class="' + (files.length > 3 ? 'mats nb' : 'mats') + '">' + files.join('') + '</div>' : '') + '<div class="mats nb">' + code.join('') + '</div>';
   }
   function lecture() {
-    var n = state.lec, h = L[n - 1][0], items = L[n - 1][1], u = UNIT_OF[h], st = status(n);
+    var n = state.lec, h = L[n - 1][0], items = L[n - 1][1], us = UNITS_OF[h], st = status(n);
     var list = LECTURE_PLAN[n] ? LECTURE_PLAN[n].map(planItem) : n === 1
       ? AGENDA.map(function (a) { return { t: a[0], desc: a[1], href: a[3] || (a[0] === 'Survey / exam' ? SURVEY_FORM_URL : ''), label: a[2] === '—' ? 'Overview' : a[2], v: a[2] === '—' ? 'secondary' : 'outline' }; })
-      : (u !== undefined ? [{ t: TOPICS[u][0], desc: u === 0 ? 'Book: Understanding Deep Learning, chapter 15.' : 'Readings on the course reading list.', label: TL.topic, v: 'outline' }] : [])
+      : (us || []).map(function (u) { return { t: TOPICS[u][0], desc: u === 0 ? 'Book: Understanding Deep Learning, chapter 15.' : 'Readings on the course reading list.', label: TL.topic, v: 'outline' }; })
         .concat(items.map(function (it) { return { t: it[0].replace('Due · ', ''), desc: DESC[it[0]] || '', label: TL[it[1]], v: TV[it[1]] }; }));
     var nextDue = n < 14 ? L[n][1].filter(function (it) { return it[1] === 'due' || it[1] === 'exam'; }).map(function (it) { return it[0].replace('Due · ', ''); }) : [];
     var prep = n === 1 ? ['Expect a 30–40 minute level survey', 'Bring something to take notes']
       : ['Bring the book printout for this class', 'Notes: things to do and questions to ask'].concat(nextDue.length ? ['Due next lecture: ' + nextDue.join(', ')] : []);
-    var unit = u !== undefined ? 'Unit ' + (u + 1) + ' of 5 · ' + TOPICS[u][0] : n === 1 ? 'Level survey, course overview and how this course works' : h === 'Review' ? 'Review session' : 'Assessment';
+    var unit = us ? unitLabel(us) : n === 1 ? 'Level survey, course overview and how this course works' : h === 'Review' ? 'Review session' : 'Assessment';
     var m = MATERIALS[n] || {};
     var locked = function (t, sub) { return '<div class="mat locked"><span class="tag">' + LOCK + '</span><span class="stack g2" style="flex:1;min-width:0"><span class="t">' + esc(t) + '</span><span class="s">' + sub + '</span></span></div>'; };
     var mat = function (tag, t, href, sub) { return '<a class="mat' + (href ? '' : ' off') + '" ' + (href ? 'href="' + esc(href) + '" target="_blank" rel="noopener"' : '') + '><span class="tag">' + tag + '</span><span class="stack g2" style="flex:1;min-width:0"><span class="t">' + esc(t) + '</span><span class="s">' + (href ? sub : sub || 'Not posted yet') + '</span></span><span class="go">' + (href ? '↗' : '') + '</span></a>'; };
