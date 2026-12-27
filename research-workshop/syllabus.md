@@ -27,7 +27,7 @@ Take a research idea all the way to a submitted paper, learning the process alon
 ## Format
 
 - 11 lectures, hands-on throughout.
-- Weekly on Monday mornings, starting December 21, with breaks during exams and university holidays.
+- Weekly on Monday mornings, starting December 28, with breaks during exams and university holidays.
 - No fee. Seats are limited.
 
 ## Co-authorship
