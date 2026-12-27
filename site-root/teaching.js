@@ -23,7 +23,7 @@
       meta: 'CAIR · Workshop',
       desc: 'An 11-lecture hands-on series from research ideation to paper submission. No fee, limited seats.',
       topics: ['Reading papers', 'Literature survey', 'Research gaps', 'Problem statement', 'Paper writing'],
-      facts: [['Lectures', '11'], ['Starts', 'Dec 21'], ['Fee', 'None'], ['Schedule', 'Monday mornings']],
+      facts: [['Lectures', '11'], ['Starts', 'Dec 28'], ['Fee', 'None'], ['Schedule', 'Monday mornings']],
       teacher: 'CAIR', initials: 'CAIR',
       teacherRole: 'Centre for Artificial Intelligence and Robotics'
     }
