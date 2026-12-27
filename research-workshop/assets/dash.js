@@ -3,7 +3,6 @@
   var root = document.getElementById('app');
   var BASE = root.dataset.base || '';
   var N = 11;
-  var APPLY = 'https://forms.gle/t59EU2VyGS5zZrJK8';
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   // Add a date here when a session is scheduled: { 2: 'YYYY-MM-DD' }. Sessions are weekly on Monday mornings, with breaks.
   var LECTURE_DATES = { 1: '2026-12-28' };
@@ -110,7 +109,7 @@
       '<button class="reset brand" data-act="go:home"><span class="logo">RW</span><span class="stack g2" style="min-width:0"><span class="t1">Research Workshop</span><span class="t2">11 lectures · CAIR</span></span></button>' +
       '<div class="stack g2"><div class="sec-label">Workshop</div>' + nav + '</div>' +
       '<div class="stack g2"><button class="reset sec-label sec-toggle" data-act="toggleLecs"><span>Lectures</span><span class="chev" style="transform:' + (state.lecList ? 'rotate(180deg)' : 'none') + '">⌄</span></button>' + lecs + '</div>' +
-      '<div class="stack g2"><div class="sec-label">Resources</div><a class="link-item" href="' + APPLY + '"><span>Apply</span><span class="arr">↗</span></a><a class="link-item" href="' + link('syllabus') + '"><span>Syllabus</span></a></div>' +
+      '<div class="stack g2"><div class="sec-label">Resources</div><a class="link-item" href="' + link('syllabus') + '"><span>Syllabus</span></a></div>' +
       '<div class="who" style="cursor:default"><span class="avatar">CAIR</span><span class="stack g2" style="min-width:0"><span class="n1">CAIR</span><span class="n2">Centre for AI and Robotics</span></span></div>' +
       '</aside>';
   }
@@ -161,7 +160,6 @@
         (tags ? '<span class="badges">' + tags + '</span>' : '') + '</span></button>';
     }).join('');
     var res = [
-      ['FORM', 'Apply', 'Application form · no fee, seats are limited', APPLY, true],
       ['TERMS', 'Terms and conditions', 'Co-authorship, consent and attendance', '#go:info'],
       ['LIST', 'Syllabus', 'How the lectures build on each other', 'syllabus'],
       ['GIT', 'GitHub repository', 'Workshop source and files', GITHUB, true]
@@ -173,7 +171,7 @@
     return '<div class="stack g40">' +
       '<section class="hero">' + heroArt() + '<div class="hero-in"><span class="pill"><i></i>CAIR · Hands-on workshop series</span><h1>From Research Idea to Paper Submission</h1>' +
       '<p>An intensive 11-lecture, hands-on series by the Centre for Artificial Intelligence and Robotics (CAIR). It takes you from initial research ideation to paper submission, and teaches transferable skills that stay valuable across your research career. There is no fee, and seats are limited.</p>' +
-      '<div class="row wrap g8"><a class="btn btn-dark btn-lg noul" href="' + APPLY + '" target="_blank" rel="noopener">Apply now <span style="opacity:.6">↗</span></a><button class="reset btn btn-out btn-lg" data-act="go:lectures">View lectures</button></div></div>' +
+      '<div class="row wrap g8"><button class="reset btn btn-dark btn-lg" data-act="go:lectures">View lectures</button></div></div>' +
       '<div class="hero-stats"><div><span class="k">Progress</span><span class="big">' + pad(c) + '<span class="of"> / ' + N + '</span></span><span class="bar"><i style="width:' + (c / N * 100) + '%"></i></span></div>' +
       '<div><span class="k">Up next</span><span class="big">Lecture ' + pad(c) + '</span><span class="k" style="font-weight:400">' + esc(UNITS[h[1]]) + '</span></div>' +
       '<div><span class="k">Starts</span><span class="big">28 Dec</span><span class="k" style="font-weight:400">Monday mornings, weekly</span></div>' +
@@ -181,7 +179,7 @@
 
       '<section class="stack g16"><h2 class="h2">General information</h2><div class="grid2">' +
       '<div class="card person-card"><span class="k">Organised by</span><div class="row g16" style="gap:14px"><span class="av" style="width:44px;height:44px;font-size:12px">CAIR</span><span class="stack g3" style="min-width:0"><span style="font-size:15px;font-weight:600;line-height:1.3">Centre for Artificial Intelligence and Robotics</span><span class="muted" style="font-size:13px;line-height:1.4">Workshop series for researchers</span></span></div>' +
-      '<div class="row wrap g8" style="margin-top:auto"><a class="btn btn-dark noul" href="' + APPLY + '" target="_blank" rel="noopener">Apply here</a><button class="reset btn btn-out" data-act="go:info">Read the terms</button></div></div>' +
+      '<div class="row wrap g8" style="margin-top:auto"><button class="reset btn btn-out" data-act="go:info">Read the terms</button></div></div>' +
       '<div class="card person-card"><span class="k">Outcome</span><div class="row" style="gap:14px"><span class="book">PDF</span><span class="stack g3" style="min-width:0"><span style="font-size:15px;font-weight:600;line-height:1.3">A paper ready for submission</span><span class="muted" style="font-size:13px">Any resulting paper includes 1 to 2 CAIR personnel as co-authors</span></span></div>' +
       '<div class="row wrap g8" style="margin-top:auto"><span class="btn" style="background:#f4f4f5;color:#3f3f46;font-weight:400">Attend every session, on time</span></div></div></div>' +
       '<div class="card hid"><div class="between" style="padding:14px 20px;border-bottom:1px solid #e4e4e7"><span style="font-size:14px;font-weight:600">Key sessions</span><span class="mono muted" style="font-size:12px">' + N + ' lectures · 6 units</span></div>' +
@@ -192,16 +190,15 @@
 
       '<div class="grid2 w"><section class="stack g16" style="min-width:0"><div class="between" style="align-items:baseline"><h2 class="h2">Upcoming lectures</h2><button class="reset link-more" data-act="go:lectures">All ' + N + ' →</button></div><div class="card tl-card"><div class="tl">' + upcoming + '</div></div></section>' +
       '<section class="stack g16" style="min-width:0"><div class="between" style="align-items:baseline"><h2 class="h2">Curriculum</h2><button class="reset link-more" data-act="go:lectures">Full schedule →</button></div>' + unitChart() + '</section></div>' +
-      '<section class="stack g16"><div class="between" style="align-items:baseline"><h2 class="h2">Resources</h2><span class="muted" style="font-size:13px">Apply, terms and links</span></div><div class="mats wrapt">' + res + '</div></section></div>';
+      '<section class="stack g16"><div class="between" style="align-items:baseline"><h2 class="h2">Resources</h2><span class="muted" style="font-size:13px">Terms and links</span></div><div class="mats wrapt">' + res + '</div></section></div>';
   }
 
   function info() {
     var rows = TERMS.map(function (t, i) {
       return '<div class="item-row">' + badge(t[2], i > 2 ? 'destructive' : 'outline') + '<div class="stack g3" style="min-width:0"><span class="t">' + (i + 1) + '. ' + esc(t[0]) + '</span><span class="d">' + esc(t[1]) + '</span></div></div>';
     }).join('');
-    return '<div class="stack g32"><div class="stack g8"><h1 class="h1">Terms and conditions</h1><p class="sub">Please read these carefully before you apply.</p></div>' +
-      '<div class="card hid">' + rows + '</div>' +
-      '<div class="row wrap g8"><a class="btn btn-dark btn-lg noul" href="' + APPLY + '" target="_blank" rel="noopener">Apply now <span style="opacity:.6">↗</span></a></div></div>';
+    return '<div class="stack g32"><div class="stack g8"><h1 class="h1">Terms and conditions</h1><p class="sub">Please read these carefully.</p></div>' +
+      '<div class="card hid">' + rows + '</div></div>';
   }
 
   function lectures() {
