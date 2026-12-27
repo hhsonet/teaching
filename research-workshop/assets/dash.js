@@ -38,9 +38,16 @@
     ['Hands-on Wrap-up and Paper Submission', 5, [['Paper submission', 'submit'], ['Hands-on', 'hands']], 'Final wrap-up and submission of your paper.', []]
   ];
   // Per-lecture materials. Paste links here; anything left out shows "Not posted yet".
+  // Files in this repo: BASE + '/assets/lecture-01/file.docx' (write spaces as %20). slidesInfo and notesInfo are the lines under those cards.
+  // interactive: a browser version of the lecture; its card shows only when set.
   // Example: 1: { slides: 'https://...', notes: 'https://...', papers: [['Title', 'https://...', 'Authors, year']] }
   var MATERIALS = {
-    1: { slides: '', notes: '', papers: [] }
+    1: {
+      slides: BASE + '/assets/lecture-01/Lecture%2001%20Slides.pptx', slidesInfo: 'PowerPoint',
+      notes: BASE + '/assets/lecture-01/Lecture%2001%20Headnote.docx', notesInfo: 'Headnote · Word document',
+      interactive: BASE + '/assets/lecture-01/Lecture%2001%20Interactive.html',
+      papers: []
+    }
   };
   var TERMS = [
     ['Co-authorship requirement', 'Any resulting paper must include 1 to 2 CAIR personnel.', 'Authorship'],
@@ -213,13 +220,13 @@
     var mat = function (tag, t, url, sub) {
       return '<a class="mat' + (url ? '" href="' + esc(url) + '" target="_blank" rel="noopener"' : ' off"') + '><span class="tag">' + tag + '</span><span class="stack g2" style="flex:1;min-width:0"><span class="t">' + esc(t) + '</span><span class="s">' + esc(url ? sub || 'Open' : 'Not posted yet') + '</span></span><span class="go">' + (url ? '↗' : '') + '</span></a>';
     };
-    var posted = [m.slides, m.notes].concat(papers.map(function (p) { return p[1]; })).filter(Boolean).length;
+    var posted = [m.slides, m.notes, m.interactive].concat(papers.map(function (p) { return p[1]; })).filter(Boolean).length;
     var paperCards = papers.length ? papers.map(function (p) { return mat('PDF', p[0], p[1], p[2]); }).join('') : mat('PDF', 'Papers');
     var prep = l[4].length ? l[4] : ['Arrive on time: the door closes at the start time'];
     return '<div class="stack g32"><div class="stack g12"><button class="reset back" data-act="go:lectures">← All lectures</button>' +
       '<div class="row g10"><span class="eyebrow">Lecture ' + pad(n) + ' of ' + N + '</span>' + badge(st[0], st[1]) + '</div><h1 class="h1">' + esc(l[0]) + '</h1><p class="sub">Unit ' + (l[1] + 1) + ' of ' + UNITS.length + ' · ' + esc(UNITS[l[1]]) + '</p></div>' +
       '<section class="stack g12"><h2 class="h2">In this lecture</h2><div class="card hid"><div class="item-row">' + badge(TL[l[2].length ? l[2][0][1] : 'topic'], TV[l[2].length ? l[2][0][1] : 'topic']) + '<div class="stack g3" style="min-width:0"><span class="t">' + esc(l[0]) + '</span><span class="d">' + esc(l[3]) + '</span></div></div></div></section>' +
-      '<section class="stack g12"><div class="between" style="align-items:baseline"><h2 class="h2">Materials</h2><span class="muted" style="font-size:13px">' + (posted ? posted + ' posted' : 'Nothing posted yet') + '</span></div><div class="mats">' + mat('PPT', 'Slides', m.slides) + mat('TXT', 'Notes', m.notes) + paperCards + '</div></section>' +
+      '<section class="stack g12"><div class="between" style="align-items:baseline"><h2 class="h2">Materials</h2><span class="muted" style="font-size:13px">' + (posted ? posted + ' posted' : 'Nothing posted yet') + '</span></div><div class="mats">' + mat('PPT', 'Slides', m.slides, m.slidesInfo) + mat('TXT', 'Notes', m.notes, m.notesInfo) + (m.interactive ? mat('WEB', 'Interactive lecture', m.interactive, 'Opens in the browser') : '') + paperCards + '</div></section>' +
       '<section class="stack g12"><h2 class="h2">Prepare</h2><ul class="bullets">' + prep.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></section>' +
       '<div class="pn"><button class="reset" style="opacity:' + (n > 1 ? 1 : .35) + '" data-act="lec:' + clamp(n - 1) + '"><span class="l1">← Previous</span><span class="l2">' + (n > 1 ? pad(n - 1) + ' · ' + esc(L[n - 2][0]) : 'Start') + '</span></button>' +
       '<button class="reset r" style="opacity:' + (n < N ? 1 : .35) + '" data-act="lec:' + clamp(n + 1) + '"><span class="l1">Next →</span><span class="l2">' + (n < N ? pad(n + 1) + ' · ' + esc(L[n][0]) : 'End') + '</span></button></div></div>';
