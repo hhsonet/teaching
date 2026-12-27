@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lecture 1: The Asker</title>
+<meta name="claude:search" content="Interactive slides for a CAIR workshop on writing a research paper, shown one slide at a time. Each lecture is a character with a bio, such as The Asker or The Gap Finder. Students read the headnote, question the character, step through the ideas, answer one practice question per slide and write their own problem statement or story. Flat illustrations on blue, yellow and red. Also a course deck or lecture player.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13121a);--ink:light-dark(#14110f,#f3f1ee);--soft:light-dark(#eef0f8,#23222e);--mute:light-dark(#54515e,#b5b2c0);--link:light-dark(#1d2bd8,#aab6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,Calibri,sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+/* one slide fills the stage; every size inside it is in em, so it scales as a whole */
+#stage{container-type:size;overflow:hidden}
+.s{font-size:calc(min(1.6cqw,2.86cqh)*var(--z,1));height:100%;overflow:hidden;padding:2em max(3.4em,calc(50cqw - 30.5em));display:flex;flex-direction:column;gap:1.1em;outline:0}
+h1,h2,h3{font-family:Spectral,Cambria,serif;line-height:1.12;margin:0;text-wrap:balance}h1{font-size:3em}h2{font-size:2.2em}h3{font-size:1.2em;margin-bottom:.3em}
+p{margin:0}p,li,td,.say div,.list span{text-wrap:pretty}a{color:var(--link)}ul{margin:0;padding:0;list-style:none;display:grid;gap:.55em}svg{display:block}
+button,select,.chip{font:600 1em/1.3 Inter,Calibri,sans-serif;color:inherit;border:0;cursor:pointer;border-radius:2em;padding:.65em 1.3em;background:var(--soft);min-height:44px}
+button:disabled{cursor:default;opacity:1}:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.blue{background:#1d2bd8;color:#fff}.yellow{background:#ffe14d;color:#14110f}.red{background:#d42b27;color:#fff}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:2em}.top>div{display:grid;gap:.6em}.top p{font-size:1.15em;color:var(--mute);max-width:46em}
+.me{flex:none;width:4.6em;height:4.6em;border-radius:.9em;overflow:hidden}
+.body{margin-block:auto}
+.split{flex-direction:row;align-items:center;gap:3em}.split>div{flex:1.25;display:grid;gap:1.4em}.split>svg{flex:1;height:27em}.lead{font-size:1.4em;max-width:34em}
+.bio{padding:0;flex-direction:row;gap:0}.face{flex:0 0 22em;display:grid;place-items:center;padding:2em}.face svg{width:100%}
+.txt{flex:1;padding:2em 3em;display:flex;flex-direction:column;justify-content:center;gap:1.5em}.txt>*{max-width:40em}
+.chips{display:flex;flex-wrap:wrap;gap:.6em}.chips button{font-size:1.1em}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.say{background:var(--soft);border-radius:.3em 1.1em 1.1em 1.1em;padding:1em 1.3em;font-size:1.3em;font-weight:600;min-height:5.2em;display:grid;align-items:center}.say span{font-weight:400}
+.talk{display:flex;gap:1.3em;align-items:center}.talk>svg{flex:none;width:7em;height:7em;border-radius:1.2em}.talk .say{flex:1}
+.g{display:grid;gap:.75em;grid-template-columns:repeat(var(--c),minmax(0,1fr))}.box{background:var(--soft);border-radius:.6em;padding:1em 1.05em}
+.box.blue{background:#1d2bd8}.box.yellow{background:#ffe14d}.box.red{background:#d42b27}
+.num{font:700 1.7em/1 Spectral,Cambria,serif;color:var(--link);display:block;margin-bottom:.3em}
+.foot{color:var(--mute);font-size:max(13px,.9em)}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:.5em .8em}thead th{font-size:.85em}tbody tr:nth-child(odd){background:var(--soft)}td:first-child{font-weight:600}tr:has(.hot) td:first-child{white-space:nowrap}td.hot{background:#d42b27;color:#fff;font-weight:700}
+.lad{display:grid;gap:.45em}.lad div{display:grid;grid-template-columns:2.6em 9em 1fr;align-items:center;gap:.9em;background:var(--soft);border-radius:.5em;overflow:hidden}.lad b{align-self:stretch;display:grid;place-items:center;padding:.55em 0;font:700 1.15em Spectral,Cambria,serif}.lad h3{margin:0}
+.nar{display:grid;gap:.5em}.nar p{margin:0 auto;text-align:center;border-radius:.6em;padding:.6em;background:var(--soft)}.nar p.on{font-weight:700}.nar .blue{background:#1d2bd8}.nar .yellow{background:#ffe14d}.nar .red{background:#d42b27}
+.list{display:grid;gap:.6em}.list>*{display:flex;gap:.9em;align-items:center;background:var(--soft);border-radius:.6em;padding:.75em 1em}.list b{flex:none;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center}
+.list label{cursor:pointer}.list input{width:1.4em;height:1.4em;flex:none;margin:0;accent-color:#1d2bd8;border-radius:3px;box-shadow:0 0 0 2px var(--mute)}
+.q{font-size:2em;font-weight:600;line-height:1.3;max-width:28em;text-wrap:balance}.mid{margin-block:auto;display:grid;gap:1.7em}.opts button{font-size:1.25em}
+.good{background:#1d2bd8!important;color:#fff}.bad{background:#d42b27!important;color:#fff}.chip{display:inline-grid;align-items:center;text-decoration:none;font-size:1.15em}
+.write{display:grid;grid-template-columns:1.25fr 1fr;gap:1.8em;margin-block:auto}.write>div{display:grid;gap:.45em;align-content:start}.write label{font-weight:700;display:block;font-size:1.05em;line-height:1.2}.write .chips{margin-top:.3em}.write small{font-size:.9em;color:var(--mute);font-weight:400}
+textarea{width:100%;font:max(16px,1.05em)/1.35 Inter,Calibri,sans-serif;padding:.4em .7em;border-radius:.5em;border:2px solid var(--mute);background:var(--bg);color:var(--ink);height:3.5em;resize:none;display:block;margin-top:.25em}
+.write .box{font-size:1.15em;min-height:9em}#msg{min-height:1.4em}
+.hub{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.9em;margin-block:auto}.hub a{text-decoration:none;border-radius:.8em;padding:.7em .8em .9em;line-height:1.2;font-weight:700}
+#bar{display:flex;align-items:center;gap:10px;padding:8px max(14px,2vw);border-top:1px solid var(--soft)}#bar button{padding:8px 18px}#bar select{padding:8px 14px;max-width:34vw}#bar button:disabled{opacity:.35}#next{background:var(--ink);color:var(--bg)}#name{font-size:15px;white-space:nowrap}#pos,#bar button{flex:none}
+#prog{flex:1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}#prog i{display:block;height:100%;background:var(--link)}#pos{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}[hidden]{display:none!important}
+/* phones: still one slide at a time, and a long slide scrolls inside itself */
+@media(max-width:860px),(max-height:520px){.s{font-size:16px;padding:20px 16px;overflow-y:auto;gap:18px}h1{font-size:32px}h2{font-size:26px}h3{font-size:19px}.top{gap:12px}.top p{font-size:16px}.me{width:52px;height:52px;border-radius:12px}.body,.mid,.write,.hub{margin-block:0}.split,.bio{flex-direction:column;align-items:stretch;justify-content:flex-start}.split>div,.split>svg,.face,.txt{flex:none}.split>svg{height:240px}.lead{font-size:18px}.bio{padding:0;gap:0}.face{padding:10px}.face svg{width:112px}.txt{padding:18px 16px;gap:14px}.bio .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bio .chips button{font-size:15px;line-height:1.2;padding:8px 10px;border-radius:14px}.chips button,.opts button,.chip{font-size:16px}.say{font-size:18px;min-height:7.2em;padding:14px 16px}.talk{align-items:flex-start;gap:10px}.talk>svg{width:52px;height:52px;border-radius:12px}.g,.write{grid-template-columns:minmax(0,1fr)}.box{padding:16px}.lad div{grid-template-columns:40px minmax(0,1fr);column-gap:12px;row-gap:0;padding-block:8px}.lad b{grid-row:1/3;margin-block:-8px}.lad p{grid-column:2}.nar p{width:100%!important}th,td{padding:10px 8px;font-size:15px}.q{font-size:22px}.hub{grid-template-columns:repeat(2,minmax(0,1fr))}#bar{gap:8px;padding:8px 12px}#bar button{padding:8px 14px}#bar select{flex:1 1 0;max-width:300px}#prog,#full,#name{display:none}#pos{margin-inline:auto}}
+/* the artifact viewer floats its comment icon over the bottom right corner, so that corner stays empty there */
+.framed #bar{padding-right:68px}@media(max-width:480px){.framed #bar{gap:6px;padding-right:60px}.framed #bar button{padding:8px 11px}.framed #bar select{padding:8px 10px}.framed #pos{font-size:14px}}
+</style></head><body>
+<main id="stage"></main>
+<nav id="bar" aria-label="Slide controls"><button id="prev">Back</button><select id="pick" aria-label="Choose a lecture"></select><b id="name"></b><div id="prog"><i></i></div><span id="pos"></span><button id="full">Full screen</button><button id="next">Next</button></nav>
+<script>
+{
+const D={
+ "title": "From Research Idea to Paper Submission",
+ "start": "Starts Monday 28 December 2026.",
+ "units": [
+  [
+   "Foundations",
+   "Lectures 1 and 2"
+  ],
+  [
+   "Finding the problem",
+   "Lectures 3 to 5"
+  ],
+  [
+   "Checkpoint",
+   "Lecture 6"
+  ],
+  [
+   "From research to a story",
+   "Lectures 7 and 8"
+  ],
+  [
+   "Writing the paper",
+   "Lectures 9 and 10"
+  ],
+  [
+   "Submission",
+   "Lecture 11"
+  ]
+ ],
+ "art": {
+  "asker": "<rect x=\"70\" y=\"250\" width=\"260\" height=\"104\" rx=\"10\" fill=\"#14110f\"/><rect x=\"80\" y=\"238\" width=\"240\" height=\"104\" rx=\"6\" fill=\"#ffffff\"/><path d=\"M200 238v104\" stroke=\"#d9dbe8\" stroke-width=\"5\"/><rect x=\"98\" y=\"262\" width=\"80\" height=\"9\" rx=\"4.5\" fill=\"#d9dbe8\"/><rect x=\"98\" y=\"284\" width=\"64\" height=\"9\" rx=\"4.5\" fill=\"#d9dbe8\"/><rect x=\"98\" y=\"306\" width=\"74\" height=\"9\" rx=\"4.5\" fill=\"#d9dbe8\"/><rect x=\"218\" y=\"262\" width=\"80\" height=\"9\" rx=\"4.5\" fill=\"#d9dbe8\"/><rect x=\"218\" y=\"284\" width=\"50\" height=\"9\" rx=\"4.5\" fill=\"#d9dbe8\"/><path d=\"M90 40h220a26 26 0 0 1 26 26v104a26 26 0 0 1-26 26H214l-34 34v-34H90a26 26 0 0 1-26-26V66a26 26 0 0 1 26-26z\" fill=\"#ffe14d\"/><path d=\"M168 98c0-44 66-42 66-4 0 28-34 26-34 52\" fill=\"none\" stroke=\"#14110f\" stroke-width=\"17\" stroke-linecap=\"round\"/><circle cx=\"200\" cy=\"172\" r=\"10.5\" fill=\"#14110f\"/>"
+ },
+ "L": [
+  {
+   "id": "lecture-1",
+   "num": "1",
+   "art": "asker",
+   "persona": "The Asker",
+   "title": "What to expect, and how to think like a researcher",
+   "headnote": "Coursework hands you a question with a known answer. Research starts when you ask one that nobody has answered yet, and can say why the answer matters.",
+   "goal": "You know what the course covers and what you must deliver",
+   "needs": "Curiosity about one topic, even a rough one",
+   "gives": "Your paper list and your first task",
+   "slip": "Picking a topic because it is popular, with no question inside it",
+   "about": "What the series covers, how it runs, what to expect from supervisors, and how to think like a researcher",
+   "bring": "Something to take notes with. Arrive on time, because the door closes at the start",
+   "last": "This is where it begins",
+   "nxt": [
+    "How to read a paper",
+    "Bring a paper from your field of interest"
+   ],
+   "slides": [
+    {
+     "kind": "table",
+     "title": "Eleven lectures take you to a submitted paper",
+     "head": [
+      "Unit",
+      "Lectures",
+      "What you make"
+     ],
+     "rows": [
+      [
+       "Foundations",
+       "1 and 2",
+       "A paper list and reading notes"
+      ],
+      [
+       "Finding the problem",
+       "3 to 5",
+       "A survey, a gap list, a problem statement"
+      ],
+      [
+       "Checkpoint",
+       "6",
+       "A reviewed draft section"
+      ],
+      [
+       "From research to a story",
+       "7 and 8",
+       "A story outline and a keep list"
+      ],
+      [
+       "Writing the paper",
+       "9 and 10",
+       "Introduction, conclusion, abstract, title"
+      ],
+      [
+       "Submission",
+       "11",
+       "A submitted paper"
+      ]
+     ],
+     "why": "Each lecture adds one piece to the same paper. If a piece is missing, the next lecture has nothing to build on."
+    },
+    {
+     "kind": "compare",
+     "title": "What to expect from your supervisor",
+     "cols": [
+      [
+       "What you can expect",
+       [
+        "Direction when you are stuck",
+        "Honest comments on your drafts",
+        "A check that the plan is realistic"
+       ]
+      ],
+      [
+       "What they expect from you",
+       [
+        "You do the reading and the writing",
+        "You bring questions and what you tried",
+        "You share rough drafts early"
+       ]
+      ]
+     ],
+     "foot": "General advice. Your own supervisor’s way of working comes first.",
+     "why": "A supervisor guides the work but does not do it for you. You get more from a meeting when you arrive with something to show."
+    },
+    {
+     "kind": "cards",
+     "title": "The rules are strict, so know them now",
+     "cards": [
+      [
+       "Be on time",
+       "The door closes at the start time."
+      ],
+      [
+       "No valid reason",
+       "Miss one class and you are permanently blacklisted from CAIR classes."
+      ],
+      [
+       "Valid reason",
+       "You still leave this batch, but you can apply to a future one."
+      ]
+     ],
+     "foot": "From the published workshop terms",
+     "why": "The last two cases differ. One bars you from every future CAIR class, and the other lets you apply again."
+    },
+    {
+     "kind": "big",
+     "title": "Include one or two CAIR co-authors",
+     "sub": "Already working under a supervisor? Email their consent when you are accepted.",
+     "why": "Settle both points early, so that nobody is surprised on submission day."
+    },
+    {
+     "kind": "compare",
+     "title": "A research question has no answer key",
+     "cols": [
+      [
+       "Coursework question",
+       [
+        "The answer already exists",
+        "The method is given to you",
+        "You are done when it matches",
+        "“Train a classifier on this leaf dataset.”"
+       ]
+      ],
+      [
+       "Research question",
+       [
+        "Nobody has answered it yet",
+        "You choose and defend the method",
+        "You are done when the evidence holds",
+        "“Does it still work on blurred phone photos?”"
+       ]
+      ]
+     ],
+     "why": "In coursework, someone already knows the answer. In research, you defend the question as well as the answer."
+    },
+    {
+     "kind": "cards",
+     "title": "Four habits that make a researcher",
+     "cards": [
+      [
+       "Ask why before how",
+       "A method without a question goes nowhere."
+      ],
+      [
+       "Doubt the easy result",
+       "If it looks too good, look for the mistake."
+      ],
+      [
+       "Write it down",
+       "Ideas, searches and failures all go in the log."
+      ],
+      [
+       "Show work early",
+       "A rough draft gets better advice than a polished one."
+      ]
+     ],
+     "why": "None of these needs talent or equipment. They are choices you make every time you work."
+    },
+    {
+     "kind": "table",
+     "title": "Six questions to put to any idea",
+     "head": [
+      "Ask yourself",
+      "A weak answer sounds like"
+     ],
+     "rows": [
+      [
+       "What are you trying to do, without jargon?",
+       "“Leverage AI for agriculture”"
+      ],
+      [
+       "How is it done today?",
+       "“Nobody has thought about it”"
+      ],
+      [
+       "What is new in your approach?",
+       "“We use a newer model”"
+      ],
+      [
+       "Who cares if you succeed?",
+       "“Everyone”"
+      ],
+      [
+       "What could go wrong?",
+       "“Nothing”"
+      ],
+      [
+       "How will you know it worked?",
+       "“It will be accurate”"
+      ]
+     ],
+     "foot": "Questions adapted from DARPA’s Heilmeier Catechism",
+     "why": "Answer all six in plain words and the idea is ready to discuss. A vague answer shows you where to think harder."
+    },
+    {
+     "kind": "cards",
+     "title": "Four tests for a topic worth studying",
+     "cards": [
+      [
+       "Is it open?",
+       "You looked, and no paper settles it."
+      ],
+      [
+       "Does it matter?",
+       "You can name who would act differently."
+      ],
+      [
+       "Can it be tested?",
+       "A result could prove you wrong."
+      ],
+      [
+       "Can you finish it?",
+       "Your data, skills and time are enough."
+      ]
+     ],
+     "why": "A good topic passes all four. Most first topics fail the first or the last, and that can be repaired."
+    },
+    {
+     "kind": "cards",
+     "title": "Start your paper list with four papers",
+     "cards": [
+      [
+       "A survey",
+       "It maps the field and its words."
+      ],
+      [
+       "A much-cited one",
+       "Later work builds on it."
+      ],
+      [
+       "A recent one",
+       "It shows where the field is now."
+      ],
+      [
+       "One you doubt",
+       "Your doubt may hide a question."
+      ]
+     ],
+     "why": "Four papers chosen for different reasons show you more of a field than ten on the same point."
+    }
+   ],
+   "activity": [
+    "Start your paper list with your topic in mind",
+    "Write one question your topic raises that you cannot answer yet",
+    "First task: pick one paper from your list and bring it to lecture 2"
+   ],
+   "check": [
+    "“Which optimiser scored best on last week's lab dataset?” Is this a research question?",
+    "Not yet. Running the lab again answers it. It becomes research when you ask why, or whether it holds elsewhere."
+   ],
+   "game": {
+    "type": "sort",
+    "ask": "Coursework question or research question?",
+    "bins": [
+     "Coursework",
+     "Research"
+    ],
+    "items": [
+     [
+      "Implement k-means and plot the clusters.",
+      0,
+      "The method and the expected result are both given."
+     ],
+     [
+      "Do leaf disease models fail on photos taken in shade?",
+      1,
+      "Open, testable, and a farmer would care."
+     ],
+     [
+      "What is the time complexity of merge sort?",
+      0,
+      "It is already in the textbook."
+     ],
+     [
+      "Why do two studies on the same crop report opposite results?",
+      1,
+      "A conflict nobody has explained is a good place to start."
+     ]
+    ],
+    "short": "Question"
+   },
+   "unit": 0,
+   "color": "blue",
+   "refs": [
+    [
+     "CAIR Research Workshop page",
+     "https://hhsonet.github.io/teaching/research-workshop/"
+    ],
+    [
+     "DARPA, “The Heilmeier Catechism”",
+     "https://www.darpa.mil/about/heilmeier-catechism"
+    ]
+   ],
+   "take": [
+    "Research starts with a question nobody has answered",
+    "Every lecture adds one piece of your paper",
+    "Be on time, every time"
+   ]
+  }
+ ]
+};
+const $=q=>document.querySelector(q),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(self!==window.top)document.documentElement.classList.add('framed');
+const HUB=D.L.length>1,KEY='cair-paper-workshop-2',ok=s=>!!(s&&s.g&&s.ask);
+let S={g:{},ask:{},open:{}};
+const stored=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+// each page writes back only its own lectures, so two open lecture files never erase each other's answers
+function save(){try{const c=ok(stored(KEY))?stored(KEY):{g:{},ask:{}};c.open=c.open||{};for(const {id} of D.L)for(const k of['g','ask','open'])if(S[k][id]===undefined)delete c[k][id];else c[k][id]=S[k][id];localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
+const G=l=>S.g[l.id]||(S.g[l.id]={});
+const pic=(l,t,c='')=>`<svg class="${c}" viewBox="0 0 400 400" ${t?`role="img" aria-label="${esc(t)}"`:'aria-hidden="true"'}>${D.art[l.art]}</svg>`;
+const top=(l,t,p)=>`<div class="top"><div><h2>${esc(t)}</h2>${p?`<p>${esc(p)}</p>`:''}</div><a class="me ${l.color}" href="#${l.id}-2" aria-label="Back to the bio of ${esc(l.persona)}">${pic(l,'')}</a></div>`;
+const talk=(l,h,live)=>`<div class="talk">${pic(l,l.persona,l.color)}<div class="say" ${live?'role="status"':''}><div>${h}</div></div></div>`;
+const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const boxes=(a,hot=-1,c='')=>`<div class="body fit g" style="--c:${a.length==4?2:a.length}">${a.map(([h,b],i)=>`<div class="box ${i==hot?c:''}"><h3>${esc(h)}</h3><p>${esc(b)}</p></div>`).join('')}</div>`;
+const table=(d,l,m)=>`<table class="body fit"><thead><tr class="${l.color}">${d.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${d.rows.map(r=>`<tr>${r.map((v,i)=>`<td${m&&i==1?' class="hot"':''}>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const list=(l,a)=>`<div class="body fit list">${a.map((t,i)=>`<div><b class="${l.color}">${i+1}</b><span>${esc(t)}</span></div>`).join('')}</div>`;
+const K={cards:d=>boxes(d.cards),table,matrix:(d,l)=>table(d,l,1),
+ compare:(d,l)=>`<div class="body fit g" style="--c:2">${d.cols.map(([h,t],i)=>`<div class="box ${i?l.color:''}"><h3>${esc(h)}</h3>${li(t)}</div>`).join('')}</div>`,
+ steps:(d,l)=>d.steps.length>4?`<div class="body fit lad">${d.steps.map(([a,b],i)=>`<div><b class="${l.color}">${i+1}</b><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>`:`<div class="body fit g" style="--c:${d.steps.length}">${d.steps.map(([a,b],i)=>`<div class="box"><b class="num">${i+1}</b><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>`,
+ narrow:(d,l)=>`<div class="body fit nar">${d.levels.map((t,i)=>`<p class="${i==d.levels.length-1?'on '+l.color:''}" style="width:${100-i*13}%">${esc(t)}</p>`).join('')}</div>`,
+ checks:d=>`<div class="body fit list">${d.items.map(t=>`<div>${esc(t)}</div>`).join('')}</div>`};
+const asks=[['What do you want for me?','goal'],['What should I bring?','needs'],['What do I leave with?','gives'],['Where do people slip?','slip']];
+
+// a lecture is a list of screens, [class, function that returns its html]; exactly one is in the page at any time
+function deck(l){
+ const g=l.game,a=G(l),out=[],add=(f,c='')=>out.push([c,f]);
+ add(()=>`<div><b>Lecture ${l.num} of 11 | ${esc(D.units[l.unit][0])}</b><h1>${esc(l.title)}</h1><p class="lead">${esc(l.about)}.</p></div>${pic(l,'Portrait of '+l.persona)}`,'split '+l.color);
+ add(()=>{const k=S.ask[l.id]||'goal';return `<div class="face ${l.color}">${pic(l,'Portrait of '+l.persona)}</div><div class="txt"><h2>Meet ${esc(l.persona)}</h2><p class="lead">${esc(l.headnote)}</p><div class="chips">${asks.map(([q,f])=>`<button id="ask-${f}" data-k="${f}" aria-pressed="${f==k}">${q}</button>`).join('')}</div><p class="say" role="status">${esc(l[k])}.</p></div>`},'bio');
+ add(()=>top(l,'Where we are today')+boxes([l.num>1?['Last time',l.last+'.']:['The start','Nothing to catch up on. The course begins here.'],['Today',l.about+'.'],['Bring',l.bring+'.']],1,l.color));
+ for(const d of l.slides)d.kind=='big'?add(()=>`<div><h1>${esc(d.title)}</h1><p class="lead">${esc(d.sub)}</p></div>${pic(l,'')}`,'split '+l.color):add(()=>top(l,d.title,d.why)+K[d.kind](d,l)+(d.foot?`<p class="foot">${esc(d.foot)}</p>`:''));
+ if(g.type=='sort'){const first=out.length+1;
+  g.items.forEach(([t,r,w],i)=>add(()=>{const x=i in a;return top(l,g.ask)+`<div class="mid"><p class="q">${esc(t)}</p><div class="chips opts">${g.bins.map((b,j)=>`<button id="o${j}" data-i="${i}" data-j="${j}" ${x?'disabled':''} class="${x&&j==r?'good':x&&j==a[i]?'bad':''}">${esc(b)}</button>`).join('')}</div>${talk(l,x?`${a[i]===r?'Yes.':`Not quite. The answer is “${esc(g.bins[r])}”.`} <span>${esc(w)}</span>`:'Which one is it?',1)}</div><p class="foot">Practice ${i+1} of ${g.items.length}</p>`}));
+  add(()=>{const n=g.items.filter((_,i)=>i in a).length,right=g.items.filter((x,i)=>a[i]===x[1]).length;return top(l,'How did you do?')+`<div class="mid"><h1>${right} of ${g.items.length}</h1><div class="chips">${g.items.map((x,i)=>`<a class="chip ${i in a?a[i]===x[1]?'good':'bad':''}" href="#${l.id}-${first+i}">${i+1}: ${i in a?a[i]===x[1]?'right':'missed':'not answered'}</a>`).join('')}</div>${talk(l,n<g.items.length?`You have answered ${n} of ${g.items.length}. <span>Go back and finish the rest.</span>`:right==n?'All correct. <span>Now explain one answer to a neighbour.</span>':'Look again at the ones you missed. <span>Then try once more.</span>')}<div><button id="again" data-reset>Start again</button></div></div>`})}
+ else if(g.type=='ticks')add(()=>{const n=g.items.filter((_,i)=>a[i]).length;return top(l,g.ask,'Tick each box only when you have checked it on your own paper.')+`<div class="body fit list">${g.items.map((t,i)=>`<label><input type="checkbox" id="tick-${i}" ${a[i]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div><p class="foot" role="status">${n==g.items.length?esc(g.done):`${n} of ${g.items.length} checked`}</p>`});
+ else add(()=>top(l,g.ask,'Write one sentence in each box. They join up on the right.')+`<div class="write"><div>${g.parts.map(([p,q,e],i)=>`<label for="${l.id}-f${i}">${esc(p)} <small>${esc(q)}</small><textarea id="${l.id}-f${i}" data-f="${i}" placeholder="${esc(e)}">${esc(a[i]||'')}</textarea></label>`).join('')}</div><div><div class="box"><h3>${esc(g.out)}</h3><p id="out"></p></div><div class="chips"><button id="ex" data-ex>Show the example</button><button id="copy" data-copy>Copy</button><button id="clear" data-reset>Clear</button></div><p id="msg" role="status"></p></div></div>`);
+ add(()=>top(l,'Your turn','Do these three things for your own paper.')+list(l,l.activity));
+ add(()=>{const o=S.open[l.id];return top(l,'Quick check')+`<div class="mid"><p class="q">${esc(l.check[0])}</p><div class="opts"><button id="show" aria-expanded="${!!o}">${o?'Hide':'Show'} the answer</button></div>${talk(l,o?`<span>${esc(l.check[1])}</span>`:'Think first, then look.',1)}</div>`});
+ add(()=>top(l,'Remember three things')+list(l,l.take));
+ add(()=>top(l,l.nxt?'Before next time':'What comes next')+`<div class="body fit g" style="--c:${l.refs.length?2:1}"><div class="box ${l.color}"><h3>${l.nxt?'Next lecture':'After the course'}</h3>${li(l.nxt?[l.nxt[0],'Prepare: '+l.nxt[1][0].toLowerCase()+l.nxt[1].slice(1)+'.']:['Keep your search log and your omitted results.','They are where the next paper starts.'])}</div>${l.refs.length?`<div class="box"><h3>Read more</h3><ul>${l.refs.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`:''}</div>`);
+ return out;
+}
+const hub=['',()=>`<h2>${esc(D.title)}</h2><div class="hub">${D.L.map(l=>`<a class="${l.color}" href="#${l.id}">${pic(l,'')}${l.num}. ${esc(l.persona)}</a>`).join('')}</div><p class="foot">${esc(D.start)} Choose a lecture, then move with Next, Back or the arrow keys.</p>`];
+let l,cards,at;
+function read(){const m=location.hash.match(/^#(lecture-\d+)(?:-(\d+))?$/);l=D.L.find(x=>m&&x.id==m[1])||(HUB?null:D.L[0]);cards=l?deck(l):[hub];at=Math.min(Math.max((m&&+m[2]||1)-1,0),cards.length-1)}
+const small=()=>matchMedia('(max-width:860px),(max-height:520px)').matches;
+// largest text that fits; never clipped, never spilling
+function fit(){const s=$('.s'),b=$('.fit');if(!s)return;s.style.removeProperty('--z');if(b)b.style.fontSize='';if(small())return;
+ const over=()=>s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1||[...s.querySelectorAll('h1,h2,h3,p,li,td,th,span,button')].some(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1);
+ if(b)for(const z of[1.6,1.5,1.4,1.3,1.2,1.1,1,.9]){b.style.fontSize=z+'em';if(!over())break}
+ for(let z=1;over()&&z>.6;){z-=.05;s.style.setProperty('--z',z)}}
+function join(){const o=$('#out');if(o)o.textContent=l.game.parts.map((_,i)=>(G(l)[i]||'').trim()).filter(Boolean).join(' ')||'Your sentences join up here as you type.'}
+function draw(focus){const [c,f]=cards[at],i=l?D.L.indexOf(l):-1,last=at==cards.length-1;
+ $('#stage').innerHTML=`<section class="s ${c}" tabindex="-1" aria-label="${l?`Slide ${at+1} of ${cards.length}`:'All lectures'}">${f()}</section>`;join();fit();
+ $('#prev').disabled=!at&&(!HUB||!l);$('#next').disabled=!!l&&last&&i==D.L.length-1;$('#next').textContent=!l?'Start':last&&i<D.L.length-1&&!small()?'Next lecture':'Next';
+ $('#pos').textContent=l?`${at+1} of ${cards.length}`:'';$('#prog i').style.width=l?(at+1)/cards.length*100+'%':0;$('#pick').value=l?l.id:'start';
+ if(focus){const e=document.getElementById(focus);e&&!e.disabled?e.focus():$('.s').focus({preventScroll:true})}}
+function go(n){if(!l){if(n>0)location.hash=D.L[0].id;return}const i=D.L.indexOf(l),k=at+n;if(k<0){if(HUB)location.hash='start'}else if(k<cards.length)location.hash=k?`${l.id}-${k+1}`:l.id;else if(D.L[i+1])location.hash=D.L[i+1].id}
+$('#pick').innerHTML='<option value="start">All lectures</option>'+D.L.map(x=>`<option value="${x.id}">${x.num}. ${esc(x.persona)}</option>`).join('');$('#pick').hidden=!HUB;$('#name').hidden=HUB;if(!HUB)$('#name').textContent=`Lecture ${D.L[0].num}: ${D.L[0].persona}`;
+$('#pick').onchange=e=>location.hash=e.target.value;$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+$('#full').hidden=!document.fullscreenEnabled;$('#full').onclick=()=>Promise.resolve(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>$('#full').hidden=true);
+addEventListener('fullscreenchange',()=>$('#full').textContent=document.fullscreenElement?'Exit full screen':'Full screen');
+$('#stage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!l)return;const a=G(l),d=b.dataset;
+ if(d.k)S.ask[l.id]=d.k;else if(b.id=='show')S.open[l.id]=!S.open[l.id];else if('i' in d)a[d.i]=+d.j;
+ else if('reset' in d){for(const k in a)delete a[k];if(l.game.type=='sort'){save();go(-l.game.items.length);return}}
+ else if('ex' in d)l.game.parts.forEach((p,i)=>{if(!(a[i]||'').trim())a[i]=p[2]});
+ else if('copy' in d){const t=l.game.parts.map((_,i)=>(a[i]||'').trim()).filter(Boolean).join(' '),m=$('#msg');if(!t)m.textContent='Write something first.';else{const no='Copy was blocked. Select the text instead.',late=setTimeout(()=>m.textContent=no,1000);Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>'Copied.',()=>no).then(s=>{clearTimeout(late);m.textContent=s})}return}
+ save();draw(b.id)});
+$('#stage').addEventListener('input',e=>{const f=e.target.dataset.f;if(l&&f){G(l)[f]=e.target.value;join();save()}});
+$('#stage').addEventListener('change',e=>{if(l&&e.target.type=='checkbox'){G(l)[e.target.id.slice(5)]=e.target.checked;save();draw(e.target.id)}});
+addEventListener('hashchange',()=>{read();draw();$('.s').focus({preventScroll:true})});
+addEventListener('keydown',e=>{if(e.target.matches('textarea,select')||e.altKey||e.ctrlKey||e.metaKey)return;const n={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(n){e.preventDefault();go(n)}});
+let sx=0,sy=0;$('#stage').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});$('#stage').addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>70&&Math.abs(x)>2*Math.abs(y)&&!e.target.matches('textarea'))go(x<0?1:-1)});
+const take=s=>{S={open:{},...s}},now=stored(KEY),was=stored('cair-paper-workshop');
+if(ok(now))take(now);else if(ok(was)){const g=was.g;[g['lecture-7'],g['lecture-8']]=[g['lecture-8']||{},g['lecture-7']||{}];take({g,ask:was.ask})}
+const hot=self.claude?.hot;hot?.snapshot?.(()=>S);read();draw();new ResizeObserver(fit).observe($('#stage'));document.fonts?.ready.then(fit);
+hot?.ready?.(d=>{if(ok(d)){take(d);read();draw()}});
+}
+</script></body></html>
