@@ -39,7 +39,7 @@
     ['GAN', [['Survey on AI research from BD', 'survey']]],
     ['Attention', [['Due · GAN review', 'due']]],
     ['Vision Transformer + Diffusion', [['GAN review', 'review'], ['Define problem statement', 'project']]],
-    ['Review', [['Due · Transformer', 'due'], ['Finalize problem statement', 'project'], ['Class log review', 'log']]],
+    ['Diffusion + RAG', [['Due · Transformer', 'due'], ['Finalize problem statement', 'project'], ['Class log review', 'log']]],
     ['Midterm', [['Midterm exam', 'exam'], ['Due · BD survey', 'due']]],
     ['Diffusion', [['Transformer review', 'review'], ['BD survey presentation', 'survey']]],
     ['RAG', [['Due · Diffusion (TBC)', 'due'], ['Project progress review', 'project']]],
@@ -49,9 +49,9 @@
     ['Review', [['Class log review', 'log']]],
     ['Final', [['Final exam', 'exam']]]
   ];
-  var TOPICS = [['GAN', 2, 5], ['Attention & Transformers', 4, 8], ['Diffusion & distillation', 5, 10], ['Retrieval-augmented generation', 9, 12], ['Large language models', 11, 12]];
+  var TOPICS = [['GAN', 2, 5], ['Attention & Transformers', 4, 8], ['Diffusion & distillation', 5, 10], ['Retrieval-augmented generation', 6, 12], ['Large language models', 11, 12]];
   // Lecture title to its TOPICS indexes; a lecture can span several units.
-  var UNITS_OF = { GAN: [0], Attention: [1], 'Vision Transformer + Diffusion': [1, 2], Diffusion: [2], RAG: [3], 'LLM + RAG': [4] };
+  var UNITS_OF = { GAN: [0], Attention: [1], 'Vision Transformer + Diffusion': [1, 2], 'Diffusion + RAG': [2, 3], Diffusion: [2], RAG: [3], 'LLM + RAG': [4] };
   function unitLabel(us) {
     return (us.length > 1 ? 'Units ' : 'Unit ') + us.map(function (u) { return u + 1; }).join(' and ') + ' of 5 · ' + us.map(function (u) { return TOPICS[u][0]; }).join(', ');
   }
@@ -169,6 +169,14 @@
       codeLinks: [
         ['Vision Transformer notebook', 'https://drive.google.com/file/d/1decE-l_H1W5F9-uGTh1n4jrP4slku04T/view?usp=sharing', 'Section 12.10.2 example · Google Drive'],
         ['Diffusion notebooks', 'https://drive.google.com/drive/folders/1HjwTQ1eQn9npra9QReuvg6btOz9Iiiqz?usp=sharing', 'Chapter 18 examples · Google Drive']
+      ]
+    },
+    6: {
+      slides: '', notes: '', topicCode: false,
+      book: ['Understanding Deep Learning', 'https://udlbook.github.io/udlbook/', 'Chapter 18 · Diffusion models · sections 18.1 to 18.6'],
+      codeLinks: [
+        ['Diffusion notebooks', 'https://drive.google.com/drive/folders/1HjwTQ1eQn9npra9QReuvg6btOz9Iiiqz', 'Chapter 18 examples · Google Drive'],
+        ['RAG notebooks', 'https://drive.google.com/drive/folders/1y6ccr6MVoASr4mv3dys7R2h90ANpr9y-?usp=sharing', 'Retrieval-augmented generation examples · Google Drive']
       ]
     }
   };
