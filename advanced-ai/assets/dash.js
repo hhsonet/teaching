@@ -177,7 +177,7 @@
         ['Understanding Deep Learning', 'https://udlbook.github.io/udlbook/', 'Chapter 18 · Diffusion models · sections 18.1 to 18.6'],
         ['Speech and Language Processing', 'https://web.stanford.edu/~jurafsky/slp3/ed3book_aug26.pdf', 'Chapter 11 · Retrieval-Augmented Generation (RAG) · section 11.4']
       ],
-      readingMaterials: [
+      readings: [
         [
           'Retrieval-Augmented Generation (RAG) Tutorial',
           'https://mallahyari.github.io/rag-ebook/02_rag.html',
@@ -493,6 +493,9 @@
     var locked = function (t, sub) { return '<div class="mat locked"><span class="tag">' + LOCK + '</span><span class="stack g2" style="flex:1;min-width:0"><span class="t">' + esc(t) + '</span><span class="s">' + sub + '</span></span></div>'; };
     var mat = function (tag, t, href, sub) { return '<a class="mat' + (href ? '' : ' off') + '" ' + (href ? 'href="' + esc(href) + '" target="_blank" rel="noopener"' : '') + '><span class="tag">' + tag + '</span><span class="stack g2" style="flex:1;min-width:0"><span class="t">' + esc(t) + '</span><span class="s">' + (href ? sub : sub || 'Not posted yet') + '</span></span><span class="go">' + (href ? '↗' : '') + '</span></a>'; };
     var papers = (m.papers || []).map(function (p) { return mat('PDF', p[0], p[1], p[2] || 'Paper'); });
+    var readings = (m.readingMaterials || []).map(function (r) {
+      return mat('WEB', r[0], r[1], esc(r[2] || 'Supplementary reading'));
+    });
     var code = codeFor(n), codeLinks = m.codeLinks || [], codeCards = codeLinks.map(function (c) { return mat('CODE', c[0], c[1], c[2] || 'Example code'); });
     code.forEach(function (c) {
       codeCards.push(c[3] ? mat('TODO', 'Code · TODO', nbUrl(c), c[0] + ' · Colab') : locked('Private', 'Code · TODO · locked'));
