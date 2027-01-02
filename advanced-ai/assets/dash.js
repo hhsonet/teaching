@@ -39,7 +39,7 @@
     ['GAN', [['Survey on AI research from BD', 'survey']]],
     ['Attention', [['Due · GAN review', 'due']]],
     ['Vision Transformer + Diffusion', [['GAN review', 'review'], ['Define problem statement', 'project']]],
-    ['Diffusion + RAG', [['Due · Transformer', 'due'], ['Finalize problem statement', 'project'], ['Class log review', 'log']]],
+    ['Diffusion + RAG', [['Finalize problem statement', 'project'], ['Class log review', 'log']]],
     ['Midterm', [['Midterm exam', 'exam'], ['Due · BD survey', 'due']]],
     ['Diffusion', [['Transformer review', 'review'], ['BD survey presentation', 'survey']]],
     ['RAG', [['Due · Diffusion (TBC)', 'due'], ['Project progress review', 'project']]],
