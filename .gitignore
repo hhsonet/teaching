@@ -9,3 +9,6 @@ Gemfile.lock
 *.exe
 *.out
 .DS_Store
+
+# macOS metadata
+._*
