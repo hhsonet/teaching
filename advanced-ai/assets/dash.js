@@ -39,7 +39,7 @@
     ['GAN', [['Survey on AI research from BD', 'survey']]],
     ['Attention', [['Due · GAN review', 'due']]],
     ['Vision Transformer + Diffusion', [['GAN review', 'review'], ['Define problem statement', 'project']]],
-    ['Diffusion + RAG', [['Finalize problem statement', 'project'], ['Class log review', 'log']]],
+    ['Diffusion + LLM + RAG', [['Finalize problem statement', 'project'], ['Class log review', 'log']]],
     ['Midterm', [['Midterm exam', 'exam'], ['Due · BD survey', 'due']]],
     ['Diffusion', [['Transformer review', 'review'], ['BD survey presentation', 'survey']]],
     ['RAG', [['Due · Diffusion (TBC)', 'due'], ['Project progress review', 'project']]],
@@ -51,7 +51,7 @@
   ];
   var TOPICS = [['GAN', 2, 5], ['Attention & Transformers', 4, 8], ['Diffusion & distillation', 5, 10], ['Retrieval-augmented generation', 6, 12], ['Large language models', 11, 12]];
   // Lecture title to its TOPICS indexes; a lecture can span several units.
-  var UNITS_OF = { GAN: [0], Attention: [1], 'Vision Transformer + Diffusion': [1, 2], 'Diffusion + RAG': [2, 3], Diffusion: [2], RAG: [3], 'LLM + RAG': [4] };
+  var UNITS_OF = { GAN: [0], Attention: [1], 'Vision Transformer + Diffusion': [1, 2], 'Diffusion + LLM + RAG': [2, 4, 3], Diffusion: [2], RAG: [3], 'LLM + RAG': [4] };
   function unitLabel(us) {
     return (us.length > 1 ? 'Units ' : 'Unit ') + us.map(function (u) { return u + 1; }).join(' and ') + ' of 5 · ' + us.map(function (u) { return TOPICS[u][0]; }).join(', ');
   }
@@ -174,18 +174,16 @@
     6: {
       slides: '', notes: '', topicCode: false,
       books: [
-        ['Understanding Deep Learning', 'https://udlbook.github.io/udlbook/', 'Chapter 18 · Diffusion models · sections 18.1 to 18.6'],
+        ['Understanding Deep Learning', 'https://udlbook.github.io/udlbook/', 'Chapter 18 · Diffusion Models · sections 18.1–18.6'],
+        ['Speech and Language Processing', 'https://web.stanford.edu/~jurafsky/slp3/ed3book_aug26.pdf', 'Chapter 1 · Introduction to Large Language Models'],
         ['Speech and Language Processing', 'https://web.stanford.edu/~jurafsky/slp3/ed3book_aug26.pdf', 'Chapter 11 · Retrieval-Augmented Generation (RAG) · section 11.4']
       ],
       readingMaterials: [
-        [
-          'Retrieval-Augmented Generation (RAG) Tutorial',
-          'https://mallahyari.github.io/rag-ebook/02_rag.html',
-          'Supplementary reading · How retrieval and generation work together'
-        ]
+        ['Retrieval-Augmented Generation (RAG) Tutorial', 'https://mallahyari.github.io/rag-ebook/02_rag.html', 'Supplementary reading · How retrieval and generation work together']
       ],
       codeLinks: [
         ['Diffusion notebooks', 'https://drive.google.com/drive/folders/1HjwTQ1eQn9npra9QReuvg6btOz9Iiiqz', 'Chapter 18 examples · Google Drive'],
+        ['LLM notebooks', 'https://drive.google.com/drive/folders/1b3VOVbFCRnjHpFiTNLpAT_FTTmVos8Hl?usp=sharing', 'Tokenization and decoding strategies · Google Drive'],
         ['RAG notebooks', 'https://drive.google.com/drive/folders/1y6ccr6MVoASr4mv3dys7R2h90ANpr9y-?usp=sharing', 'Retrieval-augmented generation examples · Google Drive']
       ]
     }
