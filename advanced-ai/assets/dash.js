@@ -177,6 +177,13 @@
         ['Understanding Deep Learning', 'https://udlbook.github.io/udlbook/', 'Chapter 18 · Diffusion models · sections 18.1 to 18.6'],
         ['Speech and Language Processing', 'https://web.stanford.edu/~jurafsky/slp3/ed3book_aug26.pdf', 'Chapter 11 · Retrieval-Augmented Generation (RAG) · section 11.4']
       ],
+      readingMaterials: [
+        [
+          'Retrieval-Augmented Generation (RAG) Tutorial',
+          'https://mallahyari.github.io/rag-ebook/02_rag.html',
+          'Supplementary reading · How retrieval and generation work together'
+        ]
+      ],
       codeLinks: [
         ['Diffusion notebooks', 'https://drive.google.com/drive/folders/1HjwTQ1eQn9npra9QReuvg6btOz9Iiiqz', 'Chapter 18 examples · Google Drive'],
         ['RAG notebooks', 'https://drive.google.com/drive/folders/1y6ccr6MVoASr4mv3dys7R2h90ANpr9y-?usp=sharing', 'Retrieval-augmented generation examples · Google Drive']
