@@ -177,7 +177,7 @@
         ['Understanding Deep Learning', 'https://udlbook.github.io/udlbook/', 'Chapter 18 · Diffusion models · sections 18.1 to 18.6'],
         ['Speech and Language Processing', 'https://web.stanford.edu/~jurafsky/slp3/ed3book_aug26.pdf', 'Chapter 11 · Retrieval-Augmented Generation (RAG) · section 11.4']
       ],
-      readings: [
+      readingMaterials: [
         [
           'Retrieval-Augmented Generation (RAG) Tutorial',
           'https://mallahyari.github.io/rag-ebook/02_rag.html',
@@ -501,11 +501,11 @@
       codeCards.push(c[3] ? mat('TODO', 'Code · TODO', nbUrl(c), c[0] + ' · Colab') : locked('Private', 'Code · TODO · locked'));
       if (c[2]) codeCards.push(c[4] ? mat('SOL', 'Code · Solution', solUrl(c), c[0] + ' · Colab') : locked('Code · Solution', 'Locked'));
     });
-    var posted = (m.slides ? 1 : 0) + (m.notes ? 1 : 0) + booksOf(m).length + papers.length + codeLinks.length + code.filter(function (c) { return c[3]; }).length;
+    var posted = (m.slides ? 1 : 0) + (m.notes ? 1 : 0) + booksOf(m).length + readings.length + papers.length + codeLinks.length + code.filter(function (c) { return c[3]; }).length;
     // Once anything is posted, only posted files are shown; until then, empty placeholders show what to expect.
     var mats = posted
       ? (m.slides ? [mat('PPT', m.slidesTitle || 'Slides', m.slides, m.slidesInfo || 'Lecture ' + pad(n))] : []).concat(m.notes ? [mat('TXT', 'Class notes', m.notes, 'Lecture ' + pad(n))] : [])
-          .concat(booksOf(m).map(function (b) { return mat('BOOK', b[0], b[1], b[2] || 'Book'); })).concat(papers)
+          .concat(booksOf(m).map(function (b) { return mat('BOOK', b[0], b[1], b[2] || 'Book'); })).concat(readings, papers)
       : [mat('PPT', 'Slides', '', ''), mat('TXT', 'Class notes', '', ''), mat('PDF', 'Papers', '', '')];
     return '<div class="stack g32"><div class="stack g12"><button class="reset back" data-act="go:lectures">← All lectures</button>' +
       '<div class="row g10"><span class="eyebrow">Lecture ' + pad(n) + ' of 14</span>' + badge(st[0], st[1]) + '</div><h1 class="h1">' + h + '</h1><p class="sub">' + unit + '</p></div>' +
